@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "season": 2026,
   "division": "5A-DII",
-  "checkedAt": "2026-11-21T14:12:55.098Z",
+  "checkedAt": "2026-11-28T13:40:51.455Z",
   "verificationScope": "Source-backed game updates, Anna alignment and UIL bracket structure; check individual game sources and timestamps.",
   "sources": [
     {
@@ -1044,6 +1044,66 @@
         {
           "url": "https://www.maxpreps.com/tx/anna/anna-coyotes/football/schedule/",
           "sha256": "06836fa5ae12f8ec0673a169859ff74eee2cde6b04b2b13f64434bfaa578e490"
+        }
+      ]
+    },
+    {
+      "id": "argyle-school-regional-final-7034def6a6adfed8",
+      "label": "Argyle Athletics official Regional final, corroborated by UIL-linked exact game and bracket",
+      "authority": "school",
+      "season": 2026,
+      "url": "https://www.argyleeaglessports.com/sport/football/boys/?tab=schedule",
+      "retrievedAt": "2026-11-28T13:40:51.455381+00:00",
+      "evidence": [
+        {
+          "url": "https://www.argyleeaglessports.com/sport/football/boys/?tab=schedule",
+          "sha256": "7034def6a6adfed8e65b8e01d228da58aab5d9966fd52271d0d7449d7fc4d9b4"
+        },
+        {
+          "url": "https://www.uiltexas.org/football/playoff-brackets/5AD2",
+          "sha256": "a90d3b329ded5a15b91268275c6d52931fd1a03c25d1f701f2f4747e0cd43f5b"
+        },
+        {
+          "url": "https://www.maxpreps.com/tournament/view.aspx?tournamentid=7a33d24f-4de2-43eb-aa37-7987d5c334ab&ssid=2286cd80-c46d-4739-8dd1-92a67ca8daa7&bracketid=15f0b8b4-192d-4208-828c-4f26f39ce6a8",
+          "sha256": "b821bdd9757e38b4cc77d8e20ccea68e82f6f7058083281901c2ee07bc31dab6"
+        },
+        {
+          "url": "https://www.maxpreps.com/tournament/T9IzeuJN60OqN3mH1cM0qw/tLjwFS0ZCEKCjE8m85zmqA/football-26/2026-uil-texas-football-state-championships-2026-football-conference-5a-d2.htm",
+          "sha256": "b821bdd9757e38b4cc77d8e20ccea68e82f6f7058083281901c2ee07bc31dab6"
+        },
+        {
+          "url": "https://www.maxpreps.com/tx/football/game/anna-vs-argyle/11-27-2026/?c=2b8f8818-e1ad-4d73-871c-a185e4308a84",
+          "sha256": "60f238fd6a50b74fb3780283f02351039384b876e6f765997391aacaa940322f"
+        },
+        {
+          "url": "https://www.gocoyoteu.com/sport/football/boys/?tab=schedule",
+          "sha256": "77347397d67bb008da1a644ad09ef147a4c0c1b8ff26f82688a9cd725cea0994"
+        }
+      ]
+    },
+    {
+      "id": "anna-season-final-d5e214d11d23d694",
+      "label": "MaxPreps completed 2026 season games and totals, with official school corroboration",
+      "authority": "secondary",
+      "season": 2026,
+      "url": "https://www.maxpreps.com/tx/anna/anna-coyotes/football/schedule/",
+      "retrievedAt": "2026-11-28T13:40:51.455381+00:00",
+      "evidence": [
+        {
+          "url": "https://www.maxpreps.com/tx/anna/anna-coyotes/football/schedule/",
+          "sha256": "d5e214d11d23d6947ae52b2649ad00b5efcc8f25603a9101851b92b2cea4f9d8"
+        },
+        {
+          "url": "https://www.gocoyoteu.com/sport/football/boys/?tab=schedule",
+          "sha256": "77347397d67bb008da1a644ad09ef147a4c0c1b8ff26f82688a9cd725cea0994"
+        },
+        {
+          "url": "https://www.argyleeaglessports.com/sport/football/boys/?tab=schedule",
+          "sha256": "7034def6a6adfed8e65b8e01d228da58aab5d9966fd52271d0d7449d7fc4d9b4"
+        },
+        {
+          "url": "https://www.maxpreps.com/tx/football/game/anna-vs-argyle/11-27-2026/?c=2b8f8818-e1ad-4d73-871c-a185e4308a84",
+          "sha256": "60f238fd6a50b74fb3780283f02351039384b876e6f765997391aacaa940322f"
         }
       ]
     }
@@ -2827,16 +2887,30 @@
       "sourceId": "argyle-school-regional-0aacbba931c58fcd",
       "verifiedAt": "2026-11-21T14:12:55.098Z",
       "reviewedBy": "manual-review:Argyle official schedule for 4 PM CT; Anna official schedule for venue; exact UIL-linked game details and feeder graph"
+    },
+    {
+      "gameId": "r1-regional-2",
+      "homeTeamId": "mp-c45343b8-f2c8-410d-b896-66d3aeea5851",
+      "awayTeamId": "anna",
+      "homeScore": 43,
+      "awayScore": 36,
+      "status": "final",
+      "winnerTeamId": "mp-c45343b8-f2c8-410d-b896-66d3aeea5851",
+      "kickoff": "2026-11-27T22:00:00+00:00",
+      "venue": "Prosper ISD Children's Health Stadium, Prosper, TX",
+      "sourceId": "argyle-school-regional-final-7034def6a6adfed8",
+      "verifiedAt": "2026-11-28T13:40:51.455381+00:00",
+      "reviewedBy": "manual-review:Argyle official 43–36 win, exact UIL-linked final and complete 63-game feeder graph; prior school-verified kickoff and venue retained"
     }
   ],
   "seasonSummary": {
-    "sourceId": "anna-season-06836fa5ae12f8ec",
-    "lastResultDate": "2026-11-20",
+    "sourceId": "anna-season-final-d5e214d11d23d694",
+    "lastResultDate": "2026-11-27",
     "district": "8–0",
     "districtPlace": "1st",
-    "pointsFor": 543,
-    "overall": "12–0",
-    "pointsAgainst": 277,
-    "lastResult": "Anna 63–43 Abilene Cooper"
+    "pointsFor": 579,
+    "overall": "12–1",
+    "pointsAgainst": 320,
+    "lastResult": "Anna 36–43 Argyle"
   }
 }
