@@ -13,5 +13,5 @@ test('every distributed campaign photo is included in the preview-only release b
     for (const file of files) assert.ok(guarded.has(`/media/${directory}/${file}`), `Unprotected review photograph: ${directory}/${file}`);
   }
   for (const photo of arrivalCampaignPhotos) assert.ok(guarded.has(photo.src));
-  await assert.rejects(auditPreviewDistribution({ previewOutputs: [...guarded], publicRelease:true }), /preview-only media file/);
+  await assert.rejects(auditPreviewDistribution({ previewOutputs: [...guarded], publicRelease:true }), /required preview derivative\(s\) are missing, unapproved, or changed/);
 });

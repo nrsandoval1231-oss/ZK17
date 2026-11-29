@@ -16,17 +16,17 @@ export const profile: PublicProfile = { name: 'Zephyr Kreye', school: 'Anna High
 export const media: MediaAsset[] = [{ id: 'zephyr-cinematic', kind: 'video', title: 'Zephyr Kreye — Cinematic Film', src: '/media/zephyr-monochrome-full.mp4', poster: '/media/zephyr-cinematic-poster.webp', alt: 'Cinematic football footage featuring Zephyr Kreye', rights: 'approved', verified: true, published: true, source: 'Owner-supplied video upload', sourceDate: '2026-11-01' }];
 export const highlights: Highlight[] = [];
 const anna2026MaxPreps = {
- verified: true, published: true, season: 2026, gameCount: 9, scope: 'season-total' as const,
+ verified: true, published: true, season: 2026, gameCount: 13, scope: 'season-total' as const,
  source: 'https://www.maxpreps.com/tx/anna/anna-coyotes/athletes/zephyr-kreye/football/stats/?careerid=ns0up151d9jp9',
- sourceDate: '2026-11-02',
+ sourceDate: '2026-11-28',
 };
 export const stats: StatLine[] = [
- { ...anna2026MaxPreps, id: 'anna-2026-pass-yards', metric: 'passing-yards', label: 'Passing yards', value: 1774 },
- { ...anna2026MaxPreps, id: 'anna-2026-rush-yards', metric: 'rushing-yards', label: 'Rushing yards', value: 227 },
- { ...anna2026MaxPreps, id: 'anna-2026-pass-td', metric: 'passing-td', label: 'Passing touchdowns', value: 21 },
- { ...anna2026MaxPreps, id: 'anna-2026-rush-td', metric: 'rushing-td', label: 'Rushing touchdowns', value: 7 },
- { ...anna2026MaxPreps, id: 'anna-2026-rating', metric: 'qb-rating', label: 'QB rating', value: 106.4, ratingMethod: 'MaxPreps passer rating' },
- { ...anna2026MaxPreps, id: 'anna-2026-completion', metric: 'completion-percent', label: 'Completion percentage', value: 64.8 },
+ { ...anna2026MaxPreps, id: 'anna-2026-pass-yards', metric: 'passing-yards', label: 'Passing yards', value: 2609 },
+ { ...anna2026MaxPreps, id: 'anna-2026-rush-yards', metric: 'rushing-yards', label: 'Rushing yards', value: 402 },
+ { ...anna2026MaxPreps, id: 'anna-2026-pass-td', metric: 'passing-td', label: 'Passing touchdowns', value: 29 },
+ { ...anna2026MaxPreps, id: 'anna-2026-rush-td', metric: 'rushing-td', label: 'Rushing touchdowns', value: 12 },
+ { ...anna2026MaxPreps, id: 'anna-2026-rating', metric: 'qb-rating', label: 'QB rating', value: 104.4, ratingMethod: 'MaxPreps passer rating' },
+ { ...anna2026MaxPreps, id: 'anna-2026-completion', metric: 'completion-percent', label: 'Completion percentage', value: 62.9 },
 ];
 export const milestones: Milestone[] = [{ id: 'anna-hs', date: 'CLASS OF 2027', title: 'Anna High School', verified: true, published: true, source: 'Owner-confirmed profile', sourceDate: '2026-10-25' }];
 export const offers: Offer[] = [];

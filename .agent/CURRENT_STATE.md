@@ -1,4 +1,10 @@
-# ZK17 production release blocked on existing playoff asset gate
+# ZK17 project state
+
+## Senior Season Phase 2 (2026-11-29)
+
+Branch `feat/senior-season-phase2`, based on `cfcd55d`, adds the final 13-game statistics, an owner-approved nine-photo homepage gallery, and Film and Highlights page updates. The recruiter MP4 was exported separately from existing local footage and verified as 5,400 H.264 frames at 1280 × 720. The approved longer website feature is wired to the existing public media filter and awaits a cleared cut. The Hudl athlete account can view team film. Coach Parr or another team admin must export it. Original Argyle, Cooper, BuzzPhotos and Colton Roper assets are pending. No production change was made in this branch.
+
+## Historical production release notes
 
 ## Playoff data refresh (2026-11-08)
 
