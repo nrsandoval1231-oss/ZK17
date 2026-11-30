@@ -1,6 +1,7 @@
 const videos = new Set([
   '/media/zephyr-cinematic.mp4',
   '/media/zephyr-monochrome-full.mp4',
+  '/media/zephyr-senior-season-football-1.mp4',
 ]);
 
 export default {
