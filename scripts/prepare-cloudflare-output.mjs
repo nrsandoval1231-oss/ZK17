@@ -8,5 +8,5 @@ const videos = [
 ];
 
 await copyFile('scripts/dev-preview-video-worker.mjs', 'out/_worker.js');
-await writeFile('out/_routes.json', `${JSON.stringify({ version: 1, include: videos, exclude: [] })}\n`);
-console.log('Prepared Cloudflare Pages MP4 range worker and route manifest.');
+await writeFile('out/_routes.json', `${JSON.stringify({ version: 1, include: [...videos, '/film', '/film/'], exclude: [] })}\n`);
+console.log('Prepared Cloudflare Pages worker and route manifest.');

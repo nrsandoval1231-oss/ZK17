@@ -8,6 +8,11 @@ const videos = new Set([
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    // A cached copy of the retired Film page can outlive the static deployment.
+    if (pathname === '/film' || pathname === '/film/') {
+      return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+    }
+
     const range = /^bytes=(\d*)-(\d*)$/i.exec(request.headers.get('Range') ?? '');
     if (request.method !== 'GET' ||
         !videos.has(pathname) || !range || (!range[1] && !range[2])) {
