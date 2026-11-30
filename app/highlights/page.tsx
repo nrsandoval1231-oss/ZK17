@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import RouteHeader from '@/components/route-header';
+import { media, publicMedia } from '@/content/site';
 import styles from './highlights.module.css';
 
 export const metadata: Metadata = {
@@ -9,23 +10,24 @@ export const metadata: Metadata = {
 };
 
 export default function HighlightsPage() {
+  const film = publicMedia(media).find((item) => item.id === 'zephyr-senior-season' && item.kind === 'video');
+
   return <><RouteHeader /><main id="main" className={styles.page}>
     <header className={styles.intro}>
       <p className={styles.eyebrow}>ZEPHYR KREYE <span>·</span> ANNA COYOTES <span>·</span> #17</p>
       <h1>THE SEASON.<br /><span>ON TAPE.</span></h1>
-      <p className={styles.dek}>Watch highlights from Zephyr’s Hudl profile.</p>
       <nav className={styles.switcher} aria-label="Senior season video collection">
         <Link href="/film/" prefetch={false}>THE FILM <span aria-hidden="true">↗</span></Link><span aria-current="page">SEASON HIGHLIGHTS</span>
       </nav>
     </header>
-    <section className={styles.feature} aria-labelledby="reel-title">
-      <div className={styles.featureTop}><span>OFFICIAL HUDL REEL</span><span>SEASON HIGHLIGHTS</span></div>
+    {film?.src && <section className={styles.feature} aria-labelledby="featured-film-title">
+      <h2 id="featured-film-title">{film.title}</h2>
       <div className={styles.player}>
-        <iframe data-hudl-player src="https://www.hudl.com/embed/video/3/20145851/6ad4044a1c035448d31fa50d" title="Zephyr Kreye — Official Hudl Highlights" loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+        <video controls playsInline preload="metadata" poster={film.poster} aria-labelledby="featured-film-title">
+          <source src={film.src} type="video/mp4" />
+          Your browser does not support video playback. <a href={film.src}>Download the film</a>.
+        </video>
       </div>
-      <div className={styles.caption}><h2 id="reel-title">ZEPHYR KREYE <span>·</span> #17</h2><p>Official Hudl highlights</p></div>
-      <p className={styles.fallback}>Having trouble with playback? <a href="https://www.hudl.com/profile/20145851/videos" target="_blank" rel="noreferrer">Open Zephyr’s highlights on Hudl <span aria-hidden="true">↗</span></a>.</p>
-    </section>
-    <footer className={styles.footer}><span>EVERY SECOND COUNTS.</span><Link href="/film/" prefetch={false}>WATCH THE CINEMATIC FILM <span aria-hidden="true">↗</span></Link></footer>
+    </section>}
   </main></>;
 }
