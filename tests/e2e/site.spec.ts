@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('dedicated routes load directly without runtime errors or public implementation labels',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- for(const path of ['/','/film/','/highlights/','/about/','/nil-recruiting/','/recruiting/','/playoffs/']){
+ for(const path of ['/','/football-1/','/highlights/','/about/','/nil-recruiting/','/recruiting/','/playoffs/']){
   const response=await page.goto(path);expect(response?.status()).toBe(200);await expect(page.locator('main')).toBeVisible();
   const preview = path === '/' && await page.locator('main').getAttribute('data-preview-media') === 'enabled';
   // Review crops must remain honestly labeled; release and dedicated pages must not expose them.
@@ -15,7 +15,7 @@ test('dedicated routes load directly without runtime errors or public implementa
 
 test('reduced motion remains static and new routes pass accessibility checks',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
- for(const path of ['/','/film/','/highlights/','/about/','/nil-recruiting/']){
+ for(const path of ['/','/football-1/','/highlights/','/about/','/nil-recruiting/']){
   await page.goto(path);await expect(page.locator('.pin-spacer')).toHaveCount(0);
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
  }
@@ -23,8 +23,8 @@ test('reduced motion remains static and new routes pass accessibility checks',as
 
 test('navigation supports browser back and forward',async({page})=>{
  await page.goto('/about/');
- await page.getByRole('link',{name:'SEE THE FILM',exact:true}).click();await expect(page).toHaveURL(/\/film\/$/);
- await page.goBack();await expect(page).toHaveURL(/\/about\/$/);await page.goForward();await expect(page).toHaveURL(/\/film\/$/);
+ await page.getByRole('link',{name:'WATCH FOOTBALL 1',exact:true}).click();await expect(page).toHaveURL(/\/football-1\/$/);
+ await page.goBack();await expect(page).toHaveURL(/\/about\/$/);await page.goForward();await expect(page).toHaveURL(/\/football-1\/$/);
 });
 
 test('NIL separates owner-approved inquiry intents and links to the public contact page',async({page})=>{

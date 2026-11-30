@@ -19,7 +19,7 @@ async function assertAnimatedOpening(page:Page){
  await expect(page.locator('.site-header')).toBeVisible();
  await expect(page.locator('html')).toHaveAttribute('data-intro-complete','true');
 }
-for(const origin of ['/film/','/about/'])test(`client navigation ${origin} to Home owns intro header state`,async({page})=>{
+for(const origin of ['/football-1/','/about/'])test(`client navigation ${origin} to Home owns intro header state`,async({page})=>{
  test.setTimeout(60_000);await page.emulateMedia({reducedMotion:'no-preference'});await page.goto(origin);
  if(page.viewportSize()!.width<900)await page.getByRole('button',{name:'MENU',exact:true}).click();
  await page.locator('#route-nav a[href="/"]').click();await expect(page).toHaveURL(/\/$/);

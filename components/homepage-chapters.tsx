@@ -35,8 +35,8 @@ export default function HomepageChapters({profile,fieldPhoto,personalPhoto,foote
    </div>
    <p className={styles.statsScope}>{homepageStatsSeason} SEASON <span>·</span> {metrics.every(metric=>metric.value===null)?'VERIFIED SEASON RECORD PENDING':<>FINAL · 13 GAMES · <a href={metrics[0].sources[0]} target="_blank" rel="noopener noreferrer">MAXPREPS <span className="sr-only">(opens in a new tab)</span></a></>}</p>
    <nav className={styles.filmEntries} aria-label="Watch Zephyr in action">
-    <Link href="/film/" prefetch={false} className={styles.filmEntry}><span className={styles.playMark} aria-hidden="true">▶</span><span><small>THE COMPLETE CINEMATIC</small><strong>WATCH THE FILM</strong></span><span className={styles.entryArrow} aria-hidden="true">↗</span></Link>
-    <Link href="/highlights/" prefetch={false} className={styles.filmEntry}><span className={styles.playMark} aria-hidden="true">▶</span><span><small>GAME DAY MOMENTS</small><strong>SEE THE HIGHLIGHTS</strong></span><span className={styles.entryArrow} aria-hidden="true">↗</span></Link>
+    <Link href="/football-1/" prefetch={false} className={styles.filmEntry}><span className={styles.playMark} aria-hidden="true">▶</span><span><small>THE SENIOR SEASON</small><strong>WATCH FOOTBALL 1</strong></span><span className={styles.entryArrow} aria-hidden="true">↗</span></Link>
+    <Link href="/highlights/" prefetch={false} className={styles.filmEntry}><span className={styles.playMark} aria-hidden="true">▶</span><span><small>2026 QB RECRUITING REEL</small><strong>SEE THE HIGHLIGHTS</strong></span><span className={styles.entryArrow} aria-hidden="true">↗</span></Link>
    </nav>
    <div className={styles.approvedGallery} role="region" aria-labelledby="approved-gallery-title">
     <div className={styles.galleryHeading}><p className={styles.index}>GAME DAY <i/></p><h3 id="approved-gallery-title">A SEASON <em>IN FRAMES.</em></h3><p>Nine owner-approved photographs from the Anna story.</p></div>

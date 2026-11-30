@@ -19,10 +19,10 @@ test('Act II always contains full monochrome film with accessible native control
  await expect(page.locator('#film-room img')).toHaveAttribute('src','/brand/zk17-monogram-512-v2.png');
 });
 
-test('Film route offers complete duration without autoplay or a scroll recut',async({page})=>{
- await page.goto('/film/');const video=page.locator('main video');await expect(video).toHaveJSProperty('controls',true);
- await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.duration)).toBeCloseTo(34.2,1);
- await expect(video).toHaveJSProperty('autoplay',false);await expect(video).toHaveCSS('filter','grayscale(1)');
+test('Football 1 route offers complete duration without autoplay or a scroll recut',async({page})=>{
+ await page.goto('/football-1/');const video=page.locator('main video');await expect(video).toHaveJSProperty('controls',true);
+ await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.duration)).toBeCloseTo(166.967,1);
+ await expect(video).toHaveJSProperty('autoplay',false);await expect(video).toHaveCSS('object-fit','contain');
  await video.evaluate((el:HTMLVideoElement)=>{el.currentTime=30;});await page.evaluate(()=>scrollTo(0,100));
- expect(await video.evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeGreaterThan(29);
+ await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeGreaterThan(29);
 });

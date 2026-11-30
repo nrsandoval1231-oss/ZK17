@@ -2,7 +2,7 @@ import { expect, test, type Locator } from '@playwright/test';
 
 const arrowGlyphs = /[←→↑↓↖↗↘↙↔↕⟵⟶⇐⇒⇧⇩➜➝➞➔➤◀▶◁▷▸▹◂◃‹›❮❯]/;
 const mediaControlName = /^(play|pause|volume|mute|unmute|fullscreen|full screen)\b/i;
-const routes = ['/', '/film/', '/highlights/', '/about/', '/nil-recruiting/', '/recruiting/', '/playoffs/'];
+const routes = ['/', '/football-1/', '/highlights/', '/about/', '/nil-recruiting/', '/recruiting/', '/playoffs/'];
 
 async function expectTouchTarget(control: Locator, label: string) {
   const box = await control.boundingBox();

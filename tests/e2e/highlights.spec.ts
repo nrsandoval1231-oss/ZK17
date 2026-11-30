@@ -1,45 +1,77 @@
 import { test, expect } from '@playwright/test';
 
-const filmSrc = '/media/zephyr-senior-season-football-1.mp4';
+const videoPages = [
+  {
+    route: '/football-1/',
+    src: '/media/zephyr-senior-season-football-1.mp4',
+    title: 'The Senior Season — Final Football 1 Edition',
+    tab: 'FOOTBALL 1',
+  },
+  {
+    route: '/highlights/',
+    src: '/media/zephyr-qb-recruiting-reel.mp4',
+    title: 'Zephyr Kreye — 2026 QB Recruiting Reel',
+    tab: 'HIGHLIGHTS',
+  },
+] as const;
 
-test('Highlights features only Football 1 with manual playback and a portrait player', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/highlights/');
-  await expect(page.locator('#route-nav [aria-current="page"]')).toHaveAttribute('href', '/highlights/');
-  const main = page.locator('main');
-  const film = main.locator('video');
-  await expect(film).toHaveCount(1);
-  await expect(main.locator('iframe')).toHaveCount(0);
-  await expect(film.locator('source')).toHaveAttribute('src', filmSrc);
-  await expect(film).toHaveAccessibleName('The Senior Season — Final Football 1 Edition');
-  await expect(film).toHaveJSProperty('controls', true);
-  await expect(film).toHaveJSProperty('playsInline', true);
-  await expect(film).toHaveJSProperty('autoplay', false);
+for (const { route, src, title, tab } of videoPages) {
+  test(`${tab} has one player with the correct video and responsive framing`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    await expect(page.getByRole('navigation', { name: 'Senior season videos' }).locator('[aria-current="page"]')).toHaveText(tab);
+    const main = page.locator('main');
+    const film = main.locator('video');
+    await expect(film).toHaveCount(1);
+    await expect(main.locator('iframe')).toHaveCount(0);
+    await expect(film.locator('source')).toHaveAttribute('src', src);
+    await expect(film).toHaveAccessibleName(title);
+    await expect(film).toHaveJSProperty('controls', true);
+    await expect(film).toHaveJSProperty('playsInline', true);
+    await expect(film).toHaveJSProperty('autoplay', false);
+    await expect(film).toHaveCSS('object-fit', 'contain');
 
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
-    await page.setViewportSize(viewport);
-    await expect.poll(() => film.evaluate(async (video) => {
-      const visibleHeaderBottom = () => {
-        const header = document.querySelector<HTMLElement>('.site-header');
-        if (!header) return 0;
-        const rect = header.getBoundingClientRect(), style = getComputedStyle(header);
-        return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0 && rect.bottom > 0 && rect.top < innerHeight ? rect.bottom : 0;
-      };
-      const before = video.getBoundingClientRect();
-      const targetTop = visibleHeaderBottom() + 8;
-      if (before.top < targetTop || before.bottom > innerHeight) scrollBy({ top: before.top - targetTop, behavior: 'instant' });
-      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
-      const box = video.getBoundingClientRect();
-      const insetX = Math.min(4, box.width * .01), insetY = Math.min(4, box.height * .01);
-      const points = [[box.left+insetX,box.top+insetY],[box.right-insetX,box.top+insetY],[box.left+insetX,box.bottom-insetY],[box.right-insetX,box.bottom-insetY]];
-      return {
-        withinViewport: box.top >= Math.max(7, visibleHeaderBottom()) && box.bottom <= innerHeight + 1,
-        ratioCorrect: Math.abs(box.width / box.height - 9 / 16) < .02,
-        noOverflow: document.documentElement.scrollWidth <= innerWidth,
-        corners: points.map(([x,y]) => document.elementFromPoint(x,y) === video),
-      };
-    })).toEqual({ withinViewport: true, ratioCorrect: true, noOverflow: true, corners: [true,true,true,true] });
-  }
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
+      await page.setViewportSize(viewport);
+      const expectedRatio = route === '/football-1/' && viewport.width < 900 ? 9 / 16 : 16 / 9;
+      await expect.poll(() => film.evaluate(async (video, ratio) => {
+        const visibleHeaderBottom = () => {
+          const header = document.querySelector<HTMLElement>('.site-header');
+          if (!header) return 0;
+          const rect = header.getBoundingClientRect(), style = getComputedStyle(header);
+          return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0 && rect.bottom > 0 && rect.top < innerHeight ? rect.bottom : 0;
+        };
+        const before = video.getBoundingClientRect();
+        const targetTop = visibleHeaderBottom() + 8;
+        if (before.top < targetTop || before.bottom > innerHeight) scrollBy({ top: before.top - targetTop, behavior: 'instant' });
+        await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        const box = video.getBoundingClientRect();
+        const insetX = Math.min(4, box.width * .01), insetY = Math.min(4, box.height * .01);
+        const points = [[box.left+insetX,box.top+insetY],[box.right-insetX,box.top+insetY],[box.left+insetX,box.bottom-insetY],[box.right-insetX,box.bottom-insetY]];
+        return {
+          withinViewport: box.top >= Math.max(7, visibleHeaderBottom()) && box.bottom <= innerHeight + 1,
+          ratioCorrect: Math.abs(box.width / box.height - ratio) < .02,
+          noOverflow: document.documentElement.scrollWidth <= innerWidth,
+          corners: points.map(([x,y]) => document.elementFromPoint(x,y) === video),
+        };
+      }, expectedRatio)).toEqual({ withinViewport: true, ratioCorrect: true, noOverflow: true, corners: [true,true,true,true] });
+    }
+  });
+}
+
+test('the old Film route is gone and the video links lead to the two correct tabs', async ({ page }) => {
+  expect((await page.goto('/film/'))?.status()).toBe(404);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const links = page.getByRole('navigation', { name: 'Watch Zephyr in action' });
+  await expect(page.locator('a[href="/film/"]')).toHaveCount(0);
+  await links.getByRole('link', { name: /WATCH FOOTBALL 1/ }).click();
+  await expect(page).toHaveURL(/\/football-1\/$/);
+  const tabs = page.getByRole('navigation', { name: 'Senior season videos' });
+  await tabs.getByRole('link', { name: 'HIGHLIGHTS' }).click();
+  await expect(page).toHaveURL(/\/highlights\/$/);
+  await tabs.getByRole('link', { name: 'FOOTBALL 1' }).click();
+  await expect(page).toHaveURL(/\/football-1\/$/);
 });
 
 test('Highlights is reachable from desktop and mobile navigation', async ({ page }) => {

@@ -4,6 +4,7 @@ const videos = [
   '/media/zephyr-cinematic.mp4',
   '/media/zephyr-monochrome-full.mp4',
   '/media/zephyr-senior-season-football-1.mp4',
+  '/media/zephyr-qb-recruiting-reel.mp4',
 ];
 
 await copyFile('scripts/dev-preview-video-worker.mjs', 'out/_worker.js');

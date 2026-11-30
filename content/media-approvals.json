@@ -490,6 +490,21 @@
         "/media/zephyr-senior-season-football-1.mp4": "998d806094d5650de514ba5f70015685efbd21174ba1246587d247a8348e9815",
         "/media/zephyr-senior-season-football-1-poster.webp": "abbc07b1ef3f0b720fe64e2487bfcaf91a43aac1fdcb4c4956a59c3f3862b554"
       }
+    },
+    {
+      "sourceSha256": "bdc7c9554cac08e1509618185dee9b9a5fb8932f843d9baa75287087afb8ca3b",
+      "outputPaths": [
+        "/media/zephyr-qb-recruiting-reel.mp4",
+        "/media/zephyr-qb-recruiting-reel-poster.webp"
+      ],
+      "status": "approved",
+      "approvedBy": "owner",
+      "approvedOn": "2026-11-30",
+      "basis": "Owner requested the recruiter highlight reel on the website Highlights page. Both website files are derived from the latest recruiter export, Hudl Cut V4.",
+      "outputSha256": {
+        "/media/zephyr-qb-recruiting-reel.mp4": "73f7ceacd8df612a72aa0050ae053a19af2be9ecd4fa1e3ea1755430f7b34511",
+        "/media/zephyr-qb-recruiting-reel-poster.webp": "dfddcf4aa19bf6d2a3cb3ade179a9a0a48a74224c521f9907467bc013585a68b"
+      }
     }
   ]
 }

@@ -13,12 +13,12 @@ test('natural scrolling completes the intro and reveals navigation',async({page}
  await expect(page.getByRole('button',{name:'WATCH THE FILM',exact:true})).toHaveCount(0);
 });
 
-test('six primary links navigate to separate pages and identify the active route',async({page})=>{
+test('primary links navigate to separate pages and identify the active route',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
- for(const [path,title] of [['/','MAKE THEM'],['/film/','EVERY'],['/highlights/','HIGHLIGHTS'],['/playoffs/','ROAD TO STATE'],['/about/','ZEPHYR'],['/nil-recruiting/','THE NEXT']] as const){
+ for(const [path,title] of [['/','MAKE THEM'],['/highlights/','HIGHLIGHTS'],['/playoffs/','ROAD TO STATE'],['/about/','ZEPHYR'],['/nil-recruiting/','THE NEXT']] as const){
   await page.goto(path);await expect(page.locator('.site-header')).toBeVisible();
   const nav=page.locator('.site-header nav');if(page.viewportSize()!.width<900)await page.getByRole('button',{name:'MENU',exact:true}).click();
-  await expect(nav.locator('a')).toHaveCount(6);await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href',path);
+  await expect(nav.locator('a')).toHaveCount(5);await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href',path);
   await expect(nav.locator('[aria-current="page"]')).toBeVisible();
   if(page.viewportSize()!.width<900){
    await page.keyboard.press('Escape');
