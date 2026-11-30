@@ -8,6 +8,75 @@
 .player{aspect-ratio:16/9;width:min(100%,960px);margin-inline:auto;background:#000;border:1px solid #ffffff20}
 .player video{display:block;width:100%;height:100%;object-fit:contain}
 
+.footballPage .eyebrow{margin:0}
+.footballPage .intro h1{margin:7px 0 4px;font-size:clamp(41px,10vw,72px);line-height:.95}
+.edition{margin:0;color:#c8c6ce;font-size:13px;line-height:1.35}
+.stageArtwork{display:none}
+
+@media (min-width:900px) {
+  .footballPage{
+    --watch-top:clamp(98px,11svh,110px);
+    --watch-width:min(100%,1440px,max(560px,calc((100svh - var(--watch-top) - 122px)*16/9)));
+    padding:var(--watch-top) 5vw 22px;
+    background:#09090d;
+  }
+  .footballPage .intro{
+    width:var(--watch-width);
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:24px;
+    margin-bottom:18px;
+  }
+  .footballPage .intro h1{font-size:clamp(40px,3.7vw,56px)}
+  .footballPage .switcher{flex:none;gap:22px;margin:0}
+  .footballPage .switcher a,.footballPage .switcher>span{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    min-height:44px;
+    padding:0 2px;
+  }
+  .footballPage .feature{width:var(--watch-width)}
+  .footballPlayer{
+    width:100%;
+    position:relative;
+    isolation:isolate;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    border:0;
+    border-radius:8px;
+    background:radial-gradient(ellipse at 50% 20%,#30233c,#13111b 76%);
+    box-shadow:0 0 0 1px #ffffff1c,0 18px 54px #0005;
+  }
+  .stageArtwork{
+    position:absolute;
+    inset:-40px;
+    display:block;
+    background-position:center 41%;
+    background-size:cover;
+    filter:blur(48px) saturate(.6);
+    opacity:.64;
+    pointer-events:none;
+  }
+  .footballPlayer::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg,#14101a22,#100d1680);
+    pointer-events:none;
+  }
+  .footballPlayer video{
+    position:absolute;
+    width:calc(100% * 81 / 256); /* A 9:16 frame at the full height of a 16:9 stage. */
+    max-width:100%;
+    background:#000;
+    box-shadow:0 0 44px #0006;
+  }
+  .footballPlayer video:fullscreen{width:100%;height:100%;box-shadow:none}
+}
+
 @media(max-width:899px){.footballPlayer{aspect-ratio:9/16;width:min(100%,360px,43svh)}}
 @media(max-width:700px){.page{padding:120px 6vw 30px}.intro{margin-bottom:35px}.intro h1{font-size:clamp(64px,17vw,110px)}.switcher{gap:22px}.switcher a,.switcher>span{font-size:9px}}
 @media(max-width:899px) and (max-height:450px) and (orientation:landscape){.page{padding:95px 5vw 15px}.intro{margin-bottom:24px}.intro h1{font-size:clamp(46px,12vh,82px);margin:8px 0 12px}.player{width:min(100%,calc((100svh - 130px)*16/9))}.footballPlayer{width:min(100%,calc((100svh - 130px)*9/16))}}

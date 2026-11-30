@@ -18,13 +18,19 @@ export default function SeasonVideoPage({ tab }: { tab: Tab }) {
   return (
     <>
       <RouteHeader />
-      <main id="main" className={styles.page}>
+      <main id="main" className={isFootball ? `${styles.page} ${styles.footballPage}` : styles.page}>
         <header className={styles.intro}>
-          <p className={styles.eyebrow}>ZEPHYR KREYE <span>·</span> ANNA COYOTES <span>·</span> #17</p>
-          <h1>
-            {isFootball ? 'THE SENIOR' : 'RECRUITING'}<br />
-            <span>{isFootball ? 'SEASON.' : 'HIGHLIGHTS.'}</span>
-          </h1>
+          <div>
+            <p className={styles.eyebrow}>ZEPHYR KREYE <span>·</span> ANNA COYOTES <span>·</span> #17</p>
+            {isFootball ? (
+              <>
+                <h1>THE SENIOR SEASON</h1>
+                <p className={styles.edition}>Final Football 1 Edition</p>
+              </>
+            ) : (
+              <h1>RECRUITING<br /><span>HIGHLIGHTS.</span></h1>
+            )}
+          </div>
           <nav className={styles.switcher} aria-label="Senior season videos">
             {tabs.map(({ id, href, label }) =>
               id === tab ? (
@@ -38,10 +44,17 @@ export default function SeasonVideoPage({ tab }: { tab: Tab }) {
           </nav>
         </header>
         {video?.src && (
-          <section className={styles.feature} aria-labelledby="featured-video-title">
-            <h2 id="featured-video-title">{video.title}</h2>
-            <div className={isFootball ? `${styles.player} ${styles.footballPlayer}` : styles.player}>
-              <video controls playsInline preload="metadata" poster={video.poster} aria-labelledby="featured-video-title">
+          <section className={styles.feature} aria-label={video.title}>
+            {!isFootball && <h2>{video.title}</h2>}
+            <div className={isFootball ? `${styles.player} ${styles.footballPlayer}` : styles.player} data-video-stage>
+              {isFootball && video.poster && (
+                <div
+                  aria-hidden="true"
+                  className={styles.stageArtwork}
+                  style={{ backgroundImage: `url("${video.poster}")` }}
+                />
+              )}
+              <video controls playsInline preload="metadata" poster={video.poster} aria-label={video.title}>
                 <source src={video.src} type="video/mp4" />
                 Your browser does not support video playback. <a href={video.src}>Download the video</a>.
               </video>

@@ -46,18 +46,41 @@ for (const { route, src, title, tab } of videoPages) {
         if (before.top < targetTop || before.bottom > innerHeight) scrollBy({ top: before.top - targetTop, behavior: 'instant' });
         await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
         const box = video.getBoundingClientRect();
+        const stage = video.parentElement!.getBoundingClientRect();
         const insetX = Math.min(4, box.width * .01), insetY = Math.min(4, box.height * .01);
         const points = [[box.left+insetX,box.top+insetY],[box.right-insetX,box.top+insetY],[box.left+insetX,box.bottom-insetY],[box.right-insetX,box.bottom-insetY]];
         return {
           withinViewport: box.top >= Math.max(7, visibleHeaderBottom()) && box.bottom <= innerHeight + 1,
-          ratioCorrect: Math.abs(box.width / box.height - ratio) < .02,
+          ratioCorrect: Math.abs(stage.width / stage.height - ratio[0]) < .02
+            && Math.abs(box.width / box.height - ratio[1]) < .02,
           noOverflow: document.documentElement.scrollWidth <= innerWidth,
           corners: points.map(([x,y]) => document.elementFromPoint(x,y) === video),
         };
-      }, expectedRatio)).toEqual({ withinViewport: true, ratioCorrect: true, noOverflow: true, corners: [true,true,true,true] });
+      }, [expectedRatio, route === '/football-1/' ? 9 / 16 : 16 / 9]))
+        .toEqual({ withinViewport: true, ratioCorrect: true, noOverflow: true, corners: [true,true,true,true] });
     }
   });
 }
+
+test('Football 1 desktop opens with the entire stage and video controls in view', async ({ page }) => {
+  for (const viewport of [{ width: 1280, height: 720 }, { width: 1440, height: 900 }, { width: 2400, height: 1068 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/football-1/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('THE SENIOR SEASON');
+    const stage = page.locator('[data-video-stage]');
+    await expect.poll(() => stage.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const frame = element.querySelector('video')!.getBoundingClientRect();
+      const header = document.querySelector('.site-header')!.getBoundingClientRect();
+      return {
+        visibleWithoutScrolling: scrollY === 0 && box.top >= header.bottom && box.bottom <= innerHeight,
+        wideStage: Math.abs(box.width / box.height - 16 / 9) < .01,
+        centeredFrame: Math.abs((frame.left + frame.right - box.left - box.right) / 2) < 1,
+        fullHeight: Math.abs(frame.height - box.height) < 1,
+      };
+    })).toEqual({ visibleWithoutScrolling: true, wideStage: true, centeredFrame: true, fullHeight: true });
+  }
+});
 
 test('the old Film route is gone and the video links lead to the two correct tabs', async ({ page }) => {
   expect((await page.goto('/film/'))?.status()).toBe(404);
