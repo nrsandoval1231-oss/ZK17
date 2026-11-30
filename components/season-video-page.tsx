@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import RouteHeader from '@/components/route-header';
 import { media, publicMedia } from '@/content/site';
+import ResponsiveSeasonVideo from '@/components/responsive-season-video';
 import styles from './season-video-page.module.css';
 
 type Tab = 'football-1' | 'highlights';
@@ -14,6 +15,9 @@ export default function SeasonVideoPage({ tab }: { tab: Tab }) {
   const isFootball = tab === 'football-1';
   const assetId = isFootball ? 'zephyr-senior-season' : 'zephyr-qb-recruiting-reel';
   const video = publicMedia(media).find((item) => item.id === assetId && item.kind === 'video');
+  const desktopVideo = isFootball
+    ? publicMedia(media).find((item) => item.id === 'zephyr-senior-season-football-1-desktop' && item.kind === 'video')
+    : undefined;
 
   return (
     <>
@@ -47,17 +51,17 @@ export default function SeasonVideoPage({ tab }: { tab: Tab }) {
           <section className={styles.feature} aria-label={video.title}>
             {!isFootball && <h2>{video.title}</h2>}
             <div className={isFootball ? `${styles.player} ${styles.footballPlayer}` : styles.player} data-video-stage>
-              {isFootball && video.poster && (
-                <div
-                  aria-hidden="true"
-                  className={styles.stageArtwork}
-                  style={{ backgroundImage: `url("${video.poster}")` }}
+              {isFootball ? (
+                <ResponsiveSeasonVideo
+                  video={video}
+                  desktopVideo={desktopVideo}
                 />
+              ) : (
+                <video controls playsInline preload="metadata" poster={video.poster} aria-label={video.title}>
+                  <source src={video.src} type="video/mp4" />
+                  Your browser does not support video playback. <a href={video.src}>Download the video</a>.
+                </video>
               )}
-              <video controls playsInline preload="metadata" poster={video.poster} aria-label={video.title}>
-                <source src={video.src} type="video/mp4" />
-                Your browser does not support video playback. <a href={video.src}>Download the video</a>.
-              </video>
             </div>
           </section>
         )}

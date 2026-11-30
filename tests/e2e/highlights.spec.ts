@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
 
+const footballPortraitSrc = '/media/zephyr-senior-season-football-1.mp4';
+const footballDesktopSrc = '/media/zephyr-senior-season-football-1-desktop.mp4';
 const videoPages = [
   {
     route: '/football-1/',
-    src: '/media/zephyr-senior-season-football-1.mp4',
+    src: footballPortraitSrc,
     title: 'The Senior Season — Final Football 1 Edition',
     tab: 'FOOTBALL 1',
   },
@@ -22,9 +24,10 @@ for (const { route, src, title, tab } of videoPages) {
     await expect(page.getByRole('navigation', { name: 'Senior season videos' }).locator('[aria-current="page"]')).toHaveText(tab);
     const main = page.locator('main');
     const film = main.locator('video');
+    const desktopPlaybackAtStart = route === '/football-1/' && await page.evaluate(() => matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches);
     await expect(film).toHaveCount(1);
     await expect(main.locator('iframe')).toHaveCount(0);
-    await expect(film.locator('source')).toHaveAttribute('src', src);
+    await expect.poll(() => film.evaluate((video) => (video as HTMLVideoElement).currentSrc)).toContain(desktopPlaybackAtStart ? footballDesktopSrc : src);
     await expect(film).toHaveAccessibleName(title);
     await expect(film).toHaveJSProperty('controls', true);
     await expect(film).toHaveJSProperty('playsInline', true);
@@ -33,7 +36,10 @@ for (const { route, src, title, tab } of videoPages) {
 
     for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
       await page.setViewportSize(viewport);
-      const expectedRatio = route === '/football-1/' && viewport.width < 900 ? 9 / 16 : 16 / 9;
+      const desktopPlayback = route === '/football-1/' && await page.evaluate(() => matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches);
+      const expectedRatio = route === '/football-1/' && !desktopPlayback ? 9 / 16 : 16 / 9;
+      const expectedSrc = desktopPlayback ? footballDesktopSrc : src;
+      await expect.poll(() => film.evaluate((video) => (video as HTMLVideoElement).currentSrc)).toContain(expectedSrc);
       await expect.poll(() => film.evaluate(async (video, ratio) => {
         const visibleHeaderBottom = () => {
           const header = document.querySelector<HTMLElement>('.site-header');
@@ -51,18 +57,19 @@ for (const { route, src, title, tab } of videoPages) {
         const points = [[box.left+insetX,box.top+insetY],[box.right-insetX,box.top+insetY],[box.left+insetX,box.bottom-insetY],[box.right-insetX,box.bottom-insetY]];
         return {
           withinViewport: box.top >= Math.max(7, visibleHeaderBottom()) && box.bottom <= innerHeight + 1,
-          ratioCorrect: Math.abs(stage.width / stage.height - ratio[0]) < .02
-            && Math.abs(box.width / box.height - ratio[1]) < .02,
+          ratioCorrect: Math.abs(stage.width / stage.height - ratio) < .02
+            && Math.abs(box.width / box.height - ratio) < .02,
           noOverflow: document.documentElement.scrollWidth <= innerWidth,
           corners: points.map(([x,y]) => document.elementFromPoint(x,y) === video),
         };
-      }, [expectedRatio, route === '/football-1/' ? 9 / 16 : 16 / 9]))
+      }, expectedRatio))
         .toEqual({ withinViewport: true, ratioCorrect: true, noOverflow: true, corners: [true,true,true,true] });
     }
   });
 }
 
-test('Football 1 desktop opens with the entire stage and video controls in view', async ({ page }) => {
+test('Football 1 desktop opens with the entire stage and video controls in view', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-chromium', 'This checks the fine-pointer desktop layout.');
   for (const viewport of [{ width: 1280, height: 720 }, { width: 1440, height: 900 }, { width: 2400, height: 1068 }]) {
     await page.setViewportSize(viewport);
     await page.goto('/football-1/');
@@ -77,9 +84,25 @@ test('Football 1 desktop opens with the entire stage and video controls in view'
         wideStage: Math.abs(box.width / box.height - 16 / 9) < .01,
         centeredFrame: Math.abs((frame.left + frame.right - box.left - box.right) / 2) < 1,
         fullHeight: Math.abs(frame.height - box.height) < 1,
+        fullWidth: Math.abs(frame.width - box.width) < 1,
       };
-    })).toEqual({ visibleWithoutScrolling: true, wideStage: true, centeredFrame: true, fullHeight: true });
+    })).toEqual({ visibleWithoutScrolling: true, wideStage: true, centeredFrame: true, fullHeight: true, fullWidth: true });
   }
+});
+
+test('rotating a touch phone keeps Football 1 on the vertical source', async ({ browser }) => {
+  const context = await browser.newContext({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto('/football-1/');
+  const film = page.locator('main video');
+  await expect.poll(() => film.evaluate((video) => (video as HTMLVideoElement).currentSrc)).toContain(footballPortraitSrc);
+  await page.setViewportSize({ width: 932, height: 430 });
+  await expect.poll(() => film.evaluate((video) => (video as HTMLVideoElement).currentSrc)).toContain(footballPortraitSrc);
+  await expect.poll(() => film.evaluate((video) => {
+    const stage = video.parentElement!.getBoundingClientRect();
+    return Math.abs(stage.width / stage.height - 9 / 16) < .02;
+  })).toBe(true);
+  await context.close();
 });
 
 test('the old Film route is gone and the video links lead to the two correct tabs', async ({ page }) => {

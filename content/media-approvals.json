@@ -480,15 +480,19 @@
       "sourceSha256": "36f962d44551fb128152a80bc60ccbb3793bf7103eac69da349488f75fb64dd0",
       "outputPaths": [
         "/media/zephyr-senior-season-football-1.mp4",
-        "/media/zephyr-senior-season-football-1-poster.webp"
+        "/media/zephyr-senior-season-football-1-poster.webp",
+        "/media/zephyr-senior-season-football-1-desktop.mp4",
+        "/media/zephyr-senior-season-football-1-desktop-poster.webp"
       ],
       "status": "approved",
       "approvedBy": "owner",
       "approvedOn": "2026-11-30",
-      "basis": "Owner approved publication of the final Football 1 edition on the website. The listed video and poster are derived from that final cut.",
+      "basis": "Owner approved publication of the final Football 1 edition on the website and requested a 16:9 desktop presentation with the same cuts and audio. The desktop title treatment uses the existing supplied title artwork.",
       "outputSha256": {
         "/media/zephyr-senior-season-football-1.mp4": "998d806094d5650de514ba5f70015685efbd21174ba1246587d247a8348e9815",
-        "/media/zephyr-senior-season-football-1-poster.webp": "abbc07b1ef3f0b720fe64e2487bfcaf91a43aac1fdcb4c4956a59c3f3862b554"
+        "/media/zephyr-senior-season-football-1-poster.webp": "abbc07b1ef3f0b720fe64e2487bfcaf91a43aac1fdcb4c4956a59c3f3862b554",
+        "/media/zephyr-senior-season-football-1-desktop.mp4": "46aee5a1791ea427a8f033209af26619b6403eac16cf5c6e753843a57c91fcf7",
+        "/media/zephyr-senior-season-football-1-desktop-poster.webp": "c8886aebf048bee10a2c1dd04e619a089e5276f7cebf66e023fbdcae7a0bc7e8"
       }
     },
     {
