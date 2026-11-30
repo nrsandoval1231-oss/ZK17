@@ -8,6 +8,7 @@ Production library for Zephyr Kreye, Anna Coyotes quarterback No. 17, class of 2
 - [Cinematic shortlist](editing/cinematic-shortlist.csv), [recruiting shortlist](editing/recruiting-shortlist.csv) and [storyboard](editing/storyboard.md) are the editing handoff.
 - [Season statistics](statistics/season-summary.md) records the final coach-entered player line and reporting discrepancies.
 - [Acquisition report](editing/acquisition-report.md) records the tool tests, media counts and verification.
+- [November 29 archive](editing/november-29-media-archive.md) records the local file locations, photographer galleries and outstanding originals.
 
 The `owner-supplied/` folders contain unchanged copies of previously approved public repository files. The video is a finished source edit. Place future camera originals under the applicable category's `originals/` folder and working clips under `derived/`. Photograph filenames use their post or supplied file date when the precise capture date is unresolved. The manifest records the associated game date separately. Exact clearance scope and uncertain attributions are recorded per asset.
 
