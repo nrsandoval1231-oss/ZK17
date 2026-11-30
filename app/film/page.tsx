@@ -26,7 +26,7 @@ export default function FilmPage() {
     </div>
     {seniorSeasonCut?.src && <section className={styles.feature} aria-labelledby="senior-film-title">
       <div className={styles.featureTop}><span>FULL SEASON CUT</span><span>CLASS OF 2027</span></div>
-      <div className={styles.player}><video controls playsInline preload="metadata" poster={seniorSeasonCut.poster ?? cinematic?.poster} aria-label="Zephyr Kreye senior season full film">
+      <div className={[styles.player, styles.portraitPlayer].join(" ")}><video controls playsInline preload="metadata" poster={seniorSeasonCut.poster ?? cinematic?.poster} aria-label="Zephyr Kreye senior season full film">
         <source src={seniorSeasonCut.src} type="video/mp4" />Your browser does not support video playback. <a href={seniorSeasonCut.src}>Download the film</a>.
       </video></div>
       <div className={styles.caption}><h2 id="senior-film-title">SENIOR SEASON</h2><p>Zephyr Kreye · Quarterback · #17</p></div>

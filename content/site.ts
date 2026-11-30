@@ -13,7 +13,10 @@ export type SocialLink = Verification & { id: string; label: string; url: string
 export type Partnership = Verification & { id: string; name: string; url?: string };
 export type OffFieldFeature = { label: 'Games' | 'Movies' | 'TV Shows' | 'Anime'; verifiedDetails: string[] };
 export const profile: PublicProfile = { name: 'Zephyr Kreye', school: 'Anna High School', location: 'Texas', position: 'Quarterback', number: '17', classYear: 2027, commitment: 'UNCOMMITTED' };
-export const media: MediaAsset[] = [{ id: 'zephyr-cinematic', kind: 'video', title: 'Zephyr Kreye — Cinematic Film', src: '/media/zephyr-monochrome-full.mp4', poster: '/media/zephyr-cinematic-poster.webp', alt: 'Cinematic football footage featuring Zephyr Kreye', rights: 'approved', verified: true, published: true, source: 'Owner-supplied video upload', sourceDate: '2026-11-01' }];
+export const media: MediaAsset[] = [
+ { id: 'zephyr-cinematic', kind: 'video', title: 'Zephyr Kreye — Cinematic Film', src: '/media/zephyr-monochrome-full.mp4', poster: '/media/zephyr-cinematic-poster.webp', alt: 'Cinematic football footage featuring Zephyr Kreye', rights: 'approved', verified: true, published: true, source: 'Owner-supplied video upload', sourceDate: '2026-11-01' },
+ { id: 'zephyr-senior-season', kind: 'video', title: 'The Senior Season — Final Football 1 Edition', src: '/media/zephyr-senior-season-football-1.mp4', poster: '/media/zephyr-senior-season-football-1-poster.webp', width: 720, height: 1280, alt: 'The Senior Season film featuring Zephyr Kreye', rights: 'approved', verified: true, published: true, source: 'Owner-approved final Football 1 cut for website release', sourceDate: '2026-11-30' },
+];
 export const highlights: Highlight[] = [];
 const anna2026MaxPreps = {
  verified: true, published: true, season: 2026, gameCount: 13, scope: 'season-total' as const,

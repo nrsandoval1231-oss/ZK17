@@ -475,6 +475,21 @@
       "approvedOn": "2026-11-08",
       "basis": "Owner confirmed permission to publish the supplied photo and its requested site treatment.",
       "outputSha256": {"/media/arrival-montage/2026-10-26_instagram_De9-EMzm1tD-2.jpg": "0cdd37764a1acebddcdc552a038ad57d13ca3baf6bd66ecd5cf10447cd45c30f"}
+    },
+    {
+      "sourceSha256": "36f962d44551fb128152a80bc60ccbb3793bf7103eac69da349488f75fb64dd0",
+      "outputPaths": [
+        "/media/zephyr-senior-season-football-1.mp4",
+        "/media/zephyr-senior-season-football-1-poster.webp"
+      ],
+      "status": "approved",
+      "approvedBy": "owner",
+      "approvedOn": "2026-11-30",
+      "basis": "Owner approved publication of the final Football 1 edition on the website. The listed video and poster are derived from that final cut.",
+      "outputSha256": {
+        "/media/zephyr-senior-season-football-1.mp4": "998d806094d5650de514ba5f70015685efbd21174ba1246587d247a8348e9815",
+        "/media/zephyr-senior-season-football-1-poster.webp": "abbc07b1ef3f0b720fe64e2487bfcaf91a43aac1fdcb4c4956a59c3f3862b554"
+      }
     }
   ]
 }
