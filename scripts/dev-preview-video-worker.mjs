@@ -1,34 +1,44 @@
+const desktopFilm = '/media/zephyr-senior-season-football-1-desktop.mp4';
+
 const videos = new Set([
   '/media/zephyr-cinematic.mp4',
   '/media/zephyr-monochrome-full.mp4',
   '/media/zephyr-senior-season-football-1.mp4',
-  '/media/zephyr-senior-season-football-1-desktop.mp4',
+  desktopFilm,
   '/media/zephyr-qb-recruiting-reel.mp4',
 ]);
 
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const { pathname, searchParams } = new URL(request.url);
     // A cached copy of the retired Film page can outlive the static deployment.
     if (pathname === '/film' || pathname === '/film/') {
       return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
     }
 
+    const download = pathname === desktopFilm && searchParams.get('download') === '1';
+    const attach = (response) => {
+      if (!download || !response.ok) return response;
+      const headers = new Headers(response.headers);
+      headers.set('Content-Disposition', 'attachment; filename="The High School Senior Season.mp4"');
+      return new Response(response.body, { status: response.status, headers });
+    };
+
     const range = /^bytes=(\d*)-(\d*)$/i.exec(request.headers.get('Range') ?? '');
     if (request.method !== 'GET' ||
         !videos.has(pathname) || !range || (!range[1] && !range[2])) {
-      return env.ASSETS.fetch(request);
+      return attach(await env.ASSETS.fetch(request));
     }
 
     const headers = new Headers(request.headers);
     headers.delete('Range');
     headers.delete('If-Range');
     const asset = await env.ASSETS.fetch(new Request(request, { headers }));
-    if (asset.status !== 200) return asset;
+    if (asset.status !== 200) return attach(asset);
 
     const validator = request.headers.get('If-Range');
     if (validator && validator !== asset.headers.get('ETag') &&
-        validator !== asset.headers.get('Last-Modified')) return asset;
+        validator !== asset.headers.get('Last-Modified')) return attach(asset);
 
     const bytes = await asset.arrayBuffer();
     const size = bytes.byteLength;
@@ -46,6 +56,6 @@ export default {
 
     responseHeaders.set('Content-Range', 'bytes ' + start + '-' + end + '/' + size);
     responseHeaders.set('Content-Length', String(end - start + 1));
-    return new Response(bytes.slice(start, end + 1), { status: 206, headers: responseHeaders });
+    return attach(new Response(bytes.slice(start, end + 1), { status: 206, headers: responseHeaders }));
   },
 };

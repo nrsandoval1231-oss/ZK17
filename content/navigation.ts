@@ -1,3 +1,8 @@
+export const seniorSeasonLink = {
+  href: '/football-1/',
+  label: 'The High School Senior Season',
+} as const;
+
 export const navigationDestinations = [
   ['/', 'HOME'],
   ['/highlights/', 'HIGHLIGHTS'],

@@ -23,7 +23,7 @@ test('reduced motion remains static and new routes pass accessibility checks',as
 
 test('navigation supports browser back and forward',async({page})=>{
  await page.goto('/about/');
- await page.getByRole('link',{name:'WATCH FOOTBALL 1',exact:true}).click();await expect(page).toHaveURL(/\/football-1\/$/);
+ await page.getByRole('link',{name:'The High School Senior Season',exact:true}).click();await expect(page).toHaveURL(/\/football-1\/$/);
  await page.goBack();await expect(page).toHaveURL(/\/about\/$/);await page.goForward();await expect(page).toHaveURL(/\/football-1\/$/);
 });
 

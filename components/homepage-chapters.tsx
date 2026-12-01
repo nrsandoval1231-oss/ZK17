@@ -5,6 +5,7 @@ import OffFieldArcade from './offfield-arcade';
 import JourneyCarousel from './journey-carousel';
 import EditorialPhoto, { type EditorialPhotoSource } from './editorial-photo';
 import { homepageStatistics, homepageStatsSeason } from '@/content/homepage-stats';
+import { seniorSeasonLink } from '@/content/navigation';
 import type { OffFieldFeature, PublicProfile, SocialLink, StatLine } from '@/content/site';
 import type { PublicNilContact } from '@/content/contact';
 import styles from './homepage-chapters.module.css';
@@ -35,7 +36,7 @@ export default function HomepageChapters({profile,fieldPhoto,personalPhoto,foote
    </div>
    <p className={styles.statsScope}>{homepageStatsSeason} SEASON <span>·</span> {metrics.every(metric=>metric.value===null)?'VERIFIED SEASON RECORD PENDING':<>FINAL · 13 GAMES · <a href={metrics[0].sources[0]} target="_blank" rel="noopener noreferrer">MAXPREPS <span className="sr-only">(opens in a new tab)</span></a></>}</p>
    <nav className={styles.filmEntries} aria-label="Watch Zephyr in action">
-    <Link href="/football-1/" prefetch={false} className={styles.filmEntry}><span className={styles.playMark} aria-hidden="true">▶</span><span><small>THE SENIOR SEASON</small><strong>WATCH FOOTBALL 1</strong></span><span className={styles.entryArrow} aria-hidden="true">↗</span></Link>
+    <Link href={seniorSeasonLink.href} prefetch={false} className={styles.filmEntry}><span className={styles.playMark} aria-hidden="true">▶</span><span><small>FULL FILM</small><strong>{seniorSeasonLink.label}</strong></span><span className={styles.entryArrow} aria-hidden="true">↗</span></Link>
     <Link href="/highlights/" prefetch={false} className={styles.filmEntry}><span className={styles.playMark} aria-hidden="true">▶</span><span><small>2026 QB RECRUITING REEL</small><strong>SEE THE HIGHLIGHTS</strong></span><span className={styles.entryArrow} aria-hidden="true">↗</span></Link>
    </nav>
    <div className={styles.approvedGallery} role="region" aria-labelledby="approved-gallery-title">

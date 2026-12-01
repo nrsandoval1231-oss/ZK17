@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import BrandLogo from '@/components/brand-logo';
 import SnapshotShare from '@/components/snapshot-share';
+import { seniorSeasonLink } from '@/content/navigation';
 import { profile, publicHighlights, publicMedia, publicStats, highlights, media, stats } from '@/content/site';
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default function RecruitingPage() {
   <section className="snapshot-facts" aria-label="Athlete facts"><dl>{([['POSITION',profile.position],['NUMBER','#'+profile.number],['CLASS',String(profile.classYear)],['SCHOOL',profile.school],['LOCATION',profile.location],['STATUS',profile.commitment]] as const).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section>
   <section className="snapshot-section" aria-labelledby="film-heading"><div><p className="eyebrow">01 / IN MOTION</p><h2 id="film-heading">THE <em>FILM.</em></h2></div><div>
    {availableClips.length ? <ul className="snapshot-clips">{availableClips.map(clip=><li key={clip.id}><h3>{clip.title} / {clip.season}</h3><video controls playsInline preload="none" poster={clip.poster}><source src={clip.src} type="video/mp4"/>Video unavailable in this browser.</video><Link prefetch={false} className="text-action" href={`/#film=${encodeURIComponent(clip.assetId)}`}>OPEN THIS CLIP IN FILM ROOM</Link></li>)}</ul> : <div className="snapshot-empty"><span aria-hidden="true">—</span><p>FILM</p><p>Watch The Senior Season — Final Football 1 Edition.</p></div>}
-   <Link prefetch={false} className="text-action" href="/football-1/">WATCH FOOTBALL 1</Link>
+   <Link prefetch={false} className="text-action" href={seniorSeasonLink.href}>{seniorSeasonLink.label}</Link>
   </div></section>
   {numbers.length > 0 && <section className="snapshot-section" aria-labelledby="numbers-heading"><div><p className="eyebrow">02 / PROOF IN THE DETAILS</p><h2 id="numbers-heading">THE <em>NUMBERS.</em></h2></div><div>
    {numbers.length ? <div className="stats-list">{numbers.map(stat=><article className="stat-row" key={stat.id}><span>{stat.label}</span><strong>{stat.value}</strong><small>{stat.season} · {stat.gameCount} GAMES</small></article>)}</div> : <div className="snapshot-empty"><span aria-hidden="true">—</span><p>VERIFIED SEASON DATA PENDING</p><p>The record will appear when the full picture is verified.</p></div>}

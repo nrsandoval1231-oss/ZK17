@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import RouteHeader from '@/components/route-header';
+import { seniorSeasonLink } from '@/content/navigation';
 import { media, publicMedia } from '@/content/site';
 import ResponsiveSeasonVideo from '@/components/responsive-season-video';
 import styles from './season-video-page.module.css';
@@ -7,7 +8,7 @@ import styles from './season-video-page.module.css';
 type Tab = 'football-1' | 'highlights';
 
 const tabs = [
-  { id: 'football-1', href: '/football-1/', label: 'FOOTBALL 1' },
+  { id: 'football-1', ...seniorSeasonLink },
   { id: 'highlights', href: '/highlights/', label: 'HIGHLIGHTS' },
 ] as const;
 

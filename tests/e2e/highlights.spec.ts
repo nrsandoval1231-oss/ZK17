@@ -7,7 +7,7 @@ const videoPages = [
     route: '/football-1/',
     src: footballPortraitSrc,
     title: 'The Senior Season — Final Football 1 Edition',
-    tab: 'FOOTBALL 1',
+    tab: 'The High School Senior Season',
   },
   {
     route: '/highlights/',
@@ -111,12 +111,12 @@ test('the old Film route is gone and the video links lead to the two correct tab
   await page.goto('/');
   const links = page.getByRole('navigation', { name: 'Watch Zephyr in action' });
   await expect(page.locator('a[href="/film/"]')).toHaveCount(0);
-  await links.getByRole('link', { name: /WATCH FOOTBALL 1/ }).click();
+  await links.getByRole('link', { name: /The High School Senior Season/ }).click();
   await expect(page).toHaveURL(/\/football-1\/$/);
   const tabs = page.getByRole('navigation', { name: 'Senior season videos' });
   await tabs.getByRole('link', { name: 'HIGHLIGHTS' }).click();
   await expect(page).toHaveURL(/\/highlights\/$/);
-  await tabs.getByRole('link', { name: 'FOOTBALL 1' }).click();
+  await tabs.getByRole('link', { name: 'The High School Senior Season' }).click();
   await expect(page).toHaveURL(/\/football-1\/$/);
 });
 
