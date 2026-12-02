@@ -61,7 +61,7 @@ test('menu and section actions expose text labels and touch targets', async ({ p
   const close = page.getByRole('button', { name: 'CLOSE', exact: true });
   await expect(close).toBeFocused();
   await expectTouchTarget(close, 'CLOSE');
-  await expect(page.locator('#route-nav a')).toHaveCount(4);
+  await expect(page.locator('#route-nav a')).toHaveCount(5);
   await expect(page.locator('#route-nav [aria-current="page"]')).toHaveAttribute('href', '/about/');
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();

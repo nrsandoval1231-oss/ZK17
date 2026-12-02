@@ -128,6 +128,14 @@ test('desktop and mobile navigation group highlights under Recruiting and omit P
     const nav = page.locator('#site-nav');
     if (width < 900) await page.getByRole('button', { name: 'MENU', exact: true }).click();
     await expect(nav.locator('a[href="/highlights/"], a[href="/playoffs/"]')).toHaveCount(0);
+    const film = nav.getByRole('link', { name: 'SENIOR SEASON FILM', exact: true });
+    await expect(film).toHaveAttribute('href', '/football-1/');
+    await film.click();
+    await expect(page).toHaveURL(/\/football-1\/$/);
+    await expect(page.locator('#route-nav [aria-current="page"]')).toHaveAttribute('href', '/football-1/');
+    await page.goto('/');
+    await page.locator('#film-room').scrollIntoViewIfNeeded();
+    if (width < 900) await page.getByRole('button', { name: 'MENU', exact: true }).click();
     await nav.getByRole('link', { name: 'RECRUITING', exact: true }).click();
     await expect(page).toHaveURL(/\/recruiting\/$/);
     await expect(page.locator('#route-nav [aria-current="page"]')).toHaveAttribute('href', '/recruiting/');
