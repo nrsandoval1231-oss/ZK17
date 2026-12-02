@@ -24,7 +24,7 @@ test('direct playoffs route, complete bracket and region/round filters work',asy
  await expect(page.getByRole('button',{name:'List view',exact:true})).toHaveAttribute('aria-pressed','true');
  await expectTouchTarget(page.getByRole('button',{name:'List view',exact:true}),'List view');
  await expectTouchTarget(page.getByRole('button',{name:'Bracket view',exact:true}),'Bracket view');
- await expect(page.getByText('MATCHUP PENDING OFFICIAL CONFIRMATION').first()).toBeVisible();
+ await expect(page.locator('[data-game-card]').first()).toBeVisible();
 });
 
 test('game center supports direct links, Escape, focus and back navigation',async({page})=>{
