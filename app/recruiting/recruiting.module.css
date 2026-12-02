@@ -1,7 +1,8 @@
 @font-face {
   font-family: 'Recruiting display fallback';
   src: local('Arial'), local('Liberation Sans');
-  size-adjust: 69%;
+  /* Keep the name and CTA rows in place while Barlow Condensed loads. */
+  size-adjust: 66%;
 }
 
 .page {
