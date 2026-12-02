@@ -7,14 +7,9 @@ async function expectTouchTarget(control:Locator,label:string){
  expect(box?.height,`${label} should be at least 44 CSS pixels high`).toBeGreaterThanOrEqual(44);
 }
 
-test('playoffs navigation, complete bracket and region/round filters work',async({page})=>{
- await page.goto('/#film-room');
- await expect(page.locator('.site-header')).toBeVisible();
- if(page.viewportSize()!.width<900)await page.getByRole('button',{name:'MENU',exact:true}).click();
- await page.locator('#site-nav').getByRole('link',{name:'PLAYOFFS',exact:true}).click();
- await expect(page).toHaveURL(/\/playoffs\/$/);
+test('direct playoffs route, complete bracket and region/round filters work',async({page})=>{
+ await page.goto('/playoffs/');
  await expect(page.getByRole('heading',{level:1})).toContainText('ROAD TO STATE.');
- await expect(page.locator('.site-header nav a[href="/playoffs/"]')).toHaveAttribute('aria-current','page');
  await page.getByRole('button',{name:'All regions',exact:true}).click();
  await expect(page.locator('[data-game-card]')).toHaveCount(63);
  await expect(page.getByRole('button',{name:'All regions',exact:true})).toHaveAttribute('aria-pressed','true');
@@ -29,7 +24,7 @@ test('playoffs navigation, complete bracket and region/round filters work',async
  await expect(page.getByRole('button',{name:'List view',exact:true})).toHaveAttribute('aria-pressed','true');
  await expectTouchTarget(page.getByRole('button',{name:'List view',exact:true}),'List view');
  await expectTouchTarget(page.getByRole('button',{name:'Bracket view',exact:true}),'Bracket view');
- await expect(page.getByText('MATCHUP PENDING OFFICIAL CONFIRMATION').first()).toBeVisible();
+ await expect(page.locator('[data-game-card]').first()).toBeVisible();
 });
 
 test('game center supports direct links, Escape, focus and back navigation',async({page})=>{

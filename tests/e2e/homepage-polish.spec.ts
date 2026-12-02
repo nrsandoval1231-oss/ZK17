@@ -19,7 +19,7 @@ test('five chapters preserve opening, sourced season statistics and dedicated de
  await expect(strip.locator('strong')).toHaveText(['3,011','41','104.4','62.9%']);
  await expect(page.locator('#on-field')).toContainText('FINAL · 13 GAMES');
  await expect(page.getByRole('navigation',{name:'Watch Zephyr in action'}).getByRole('link').first()).toHaveAttribute('href',/\/football-1\//);
- await expect(page.getByRole('navigation',{name:'Watch Zephyr in action'}).getByRole('link').nth(1)).toHaveAttribute('href',/\/highlights\//);
+ await expect(page.getByRole('navigation',{name:'Watch Zephyr in action'}).getByRole('link').nth(1)).toHaveAttribute('href','/recruiting/#film');
  const approvedGallery=page.getByRole('region',{name:'A SEASON IN FRAMES.'});
  await expect(approvedGallery.locator('figure')).toHaveCount(9);
  await expect(approvedGallery.locator('img').first()).toHaveAttribute('src',/arrival-montage\/2026-08-30_instagram_DcrQ0a7GzXN-4\.jpg/);

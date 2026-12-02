@@ -1,20 +1,15 @@
 import Link from 'next/link';
 import RouteHeader from '@/components/route-header';
-import { seniorSeasonLink } from '@/content/navigation';
-import { media, publicMedia } from '@/content/site';
+import { recruitingLinks, seniorSeasonLink } from '@/content/navigation';
+import { athleteSources, media, profile, publicMedia, recruitingFilm } from '@/content/site';
 import ResponsiveSeasonVideo from '@/components/responsive-season-video';
 import styles from './season-video-page.module.css';
 
 type Tab = 'football-1' | 'highlights';
 
-const tabs = [
-  { id: 'football-1', ...seniorSeasonLink },
-  { id: 'highlights', href: '/highlights/', label: 'HIGHLIGHTS' },
-] as const;
-
 export default function SeasonVideoPage({ tab }: { tab: Tab }) {
   const isFootball = tab === 'football-1';
-  const assetId = isFootball ? 'zephyr-senior-season' : 'zephyr-qb-recruiting-reel';
+  const assetId = isFootball ? 'zephyr-senior-season' : recruitingFilm.assetId;
   const video = publicMedia(media).find((item) => item.id === assetId && item.kind === 'video');
   const desktopVideo = isFootball
     ? publicMedia(media).find((item) => item.id === 'zephyr-senior-season-football-1-desktop' && item.kind === 'video')
@@ -26,7 +21,7 @@ export default function SeasonVideoPage({ tab }: { tab: Tab }) {
       <main id="main" className={isFootball ? `${styles.page} ${styles.footballPage}` : styles.page}>
         <header className={styles.intro}>
           <div>
-            <p className={styles.eyebrow}>ZEPHYR KREYE <span>·</span> ANNA COYOTES <span>·</span> #17</p>
+            <p className={styles.eyebrow}>{profile.name.toUpperCase()} <span>·</span> {profile.teamName.toUpperCase()} <span>·</span> #{profile.number}</p>
             {isFootball ? (
               <>
                 <h1>THE SENIOR SEASON</h1>
@@ -37,15 +32,11 @@ export default function SeasonVideoPage({ tab }: { tab: Tab }) {
             )}
           </div>
           <nav className={styles.switcher} aria-label="Senior season videos">
-            {tabs.map(({ id, href, label }) =>
-              id === tab ? (
-                <span key={id} aria-current="page">{label}</span>
-              ) : (
-                <Link key={id} href={href} prefetch={false}>
-                  {label} <span aria-hidden="true">↗</span>
-                </Link>
-              )
-            )}
+            {isFootball
+              ? <span aria-current="page">{seniorSeasonLink.label}</span>
+              : <Link href={seniorSeasonLink.href} prefetch={false}>{seniorSeasonLink.label}</Link>}
+            {!isFootball && <span aria-current="page">SITE-HOSTED REEL</span>}
+            <Link href={recruitingLinks.film} prefetch={false}>RECRUITING FILM</Link>
           </nav>
         </header>
         {video?.src && (
@@ -64,6 +55,13 @@ export default function SeasonVideoPage({ tab }: { tab: Tab }) {
                 </video>
               )}
             </div>
+            {!isFootball && (
+              <div>
+                <p><a className="text-action" href={recruitingFilm.hudlUrl}>WATCH THE SENIOR-SEASON REEL ON HUDL</a></p>
+                <p><a className="text-action" href={video.src}>OPEN DIRECT VIDEO</a></p>
+                <p><a className="text-action" href={athleteSources.hudl}>ANNA HIGH SCHOOL HUDL PROFILE</a></p>
+              </div>
+            )}
           </section>
         )}
       </main>

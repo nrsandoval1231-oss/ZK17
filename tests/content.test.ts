@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { previewPhotos, profile, publicCommitmentReveal, publicHighlights, publicMedia, publicOffers, publicPartnerships, publicScenePhotos, publicSocials, publicStats, type CommitmentAnnouncement } from '../content/site';
+import { previewPhotos, profile, publicCommitmentReveal, publicHighlights, publicMedia, publicPartnerships, publicScenePhotos, publicSocials, publicStats, type CommitmentAnnouncement } from '../content/site';
 import { resolveScenePhoto } from '../content/scene-photo-selection';
 import { renderToStaticMarkup } from 'react-dom/server';
 import NextChapter from '../components/next-chapter';
@@ -27,9 +27,8 @@ describe('public content eligibility', () => {
     ];
     assert.deepEqual(publicStats(rows).map((x) => x.id), ['valid']);
   });
-  it('keeps uncommitted as the only commitment state and holds empty offers/partners/socials', () => {
-    assert.equal(profile.commitment, 'UNCOMMITTED');
-    assert.deepEqual(publicOffers([]), []);
+  it('holds unconfirmed commitment and rejects ineligible partners and socials', () => {
+    assert.equal(profile.commitment, null);
     assert.deepEqual(publicPartnerships([]), []);
     assert.deepEqual(publicSocials([]), []);
     assert.deepEqual(publicSocials([{ ...proof, id: 'unsafe', label: 'Social', url: 'javascript:alert(1)' }]), []);
@@ -55,7 +54,8 @@ describe('public content eligibility', () => {
     assert.deepEqual(disabled, { mode: 'disabled' });
     const disabledMarkup = renderToStaticMarkup(NextChapter({ reveal: disabled, classYear: profile.classYear }));
     assert.match(disabledMarkup, /THE STORY/);
-    assert.match(disabledMarkup, /UNCOMMITTED/);
+    assert.match(disabledMarkup, /CLASS OF 2027/);
+    assert.doesNotMatch(disabledMarkup, /UNCOMMITTED/);
     assert.doesNotMatch(disabledMarkup, /Sample University|approved synthetic announcement/);
     const syntheticApprovedRecord = { ...proof, rights: 'approved' as const, school: 'Sample University', displayCopy: 'A New Chapter Begins.' };
     const enabled = publicCommitmentReveal('enabled', syntheticApprovedRecord);

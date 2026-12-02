@@ -1,0 +1,1138 @@
+{
+  "captureDate": "2026-12-02",
+  "browser": "Chromium 154.0.8037.57",
+  "conditions": "Static release export, anonymous isolated browser context, reduced motion, same-origin requests.",
+  "baseline": {
+    "commit": "277af05",
+    "checks": [
+      {
+        "path": "/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/highlights/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/football-1/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/about/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/playoffs/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/recruiting/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": [
+          "color-contrast"
+        ]
+      },
+      {
+        "path": "/highlights/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": [],
+        "playback": [
+          {
+            "media": "/media/zephyr-qb-recruiting-reel.mp4",
+            "durationSeconds": 180,
+            "timeAdvancedSeconds": 0.40981,
+            "readyState": 4
+          }
+        ]
+      },
+      {
+        "path": "/football-1/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": [],
+        "playback": [
+          {
+            "media": "/media/zephyr-senior-season-football-1.mp4",
+            "durationSeconds": 166.966667,
+            "timeAdvancedSeconds": 0.190838,
+            "readyState": 4
+          }
+        ]
+      },
+      {
+        "path": "/about/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/playoffs/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/highlights/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/football-1/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/about/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/playoffs/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/highlights/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/football-1/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/about/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/playoffs/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/highlights/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/football-1/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/about/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/playoffs/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/recruiting/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": [
+          "color-contrast"
+        ]
+      },
+      {
+        "path": "/highlights/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": [],
+        "playback": [
+          {
+            "media": "/media/zephyr-qb-recruiting-reel.mp4",
+            "durationSeconds": 180,
+            "timeAdvancedSeconds": 0.366215,
+            "readyState": 4
+          }
+        ]
+      },
+      {
+        "path": "/football-1/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": [],
+        "playback": [
+          {
+            "media": "/media/zephyr-senior-season-football-1-desktop.mp4",
+            "durationSeconds": 166.966667,
+            "timeAdvancedSeconds": 0.323715,
+            "readyState": 4
+          }
+        ]
+      },
+      {
+        "path": "/about/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/playoffs/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/highlights/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/football-1/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/about/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/playoffs/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      }
+    ]
+  },
+  "candidate": {
+    "commit": "12b757e",
+    "checks": [
+      {
+        "path": "/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/highlights/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/football-1/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/about/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/playoffs/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/recruiting/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/highlights/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": [],
+        "playback": [
+          {
+            "media": "/media/zephyr-qb-recruiting-reel.mp4",
+            "durationSeconds": 180,
+            "timeAdvancedSeconds": 0.357268,
+            "readyState": 4
+          }
+        ]
+      },
+      {
+        "path": "/football-1/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": [],
+        "playback": [
+          {
+            "media": "/media/zephyr-senior-season-football-1.mp4",
+            "durationSeconds": 166.966667,
+            "timeAdvancedSeconds": 0.118972,
+            "readyState": 4
+          }
+        ]
+      },
+      {
+        "path": "/about/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/playoffs/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/highlights/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/football-1/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/about/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/playoffs/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/highlights/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/football-1/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/about/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/playoffs/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/highlights/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/football-1/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/about/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/playoffs/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/recruiting/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/highlights/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": [],
+        "playback": [
+          {
+            "media": "/media/zephyr-qb-recruiting-reel.mp4",
+            "durationSeconds": 180,
+            "timeAdvancedSeconds": 0.287499,
+            "readyState": 4
+          }
+        ]
+      },
+      {
+        "path": "/football-1/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": [],
+        "playback": [
+          {
+            "media": "/media/zephyr-senior-season-football-1-desktop.mp4",
+            "durationSeconds": 166.966667,
+            "timeAdvancedSeconds": 0.29362,
+            "readyState": 4
+          }
+        ]
+      },
+      {
+        "path": "/about/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/playoffs/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/highlights/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/football-1/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/about/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/nil-recruiting/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/playoffs/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      }
+    ]
+  },
+  "finalRecruiting": {
+    "commit": "718f3bf",
+    "checks": [
+      {
+        "path": "/recruiting/",
+        "width": 375,
+        "httpStatus": 200,
+        "documentWidth": 375,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 390,
+        "httpStatus": 200,
+        "documentWidth": 390,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/recruiting/",
+        "width": 430,
+        "httpStatus": 200,
+        "documentWidth": 430,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 768,
+        "httpStatus": 200,
+        "documentWidth": 768,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 1024,
+        "httpStatus": 200,
+        "documentWidth": 1024,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      },
+      {
+        "path": "/recruiting/",
+        "width": 1440,
+        "httpStatus": 200,
+        "documentWidth": 1440,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": []
+      },
+      {
+        "path": "/recruiting/",
+        "width": 1920,
+        "httpStatus": 200,
+        "documentWidth": 1920,
+        "overflowPx": 0,
+        "brokenImageCount": 0,
+        "browserErrors": [],
+        "axeViolationIds": null
+      }
+    ]
+  }
+}

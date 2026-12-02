@@ -61,20 +61,25 @@ test('menu and section actions expose text labels and touch targets', async ({ p
   const close = page.getByRole('button', { name: 'CLOSE', exact: true });
   await expect(close).toBeFocused();
   await expectTouchTarget(close, 'CLOSE');
-  await expect(page.locator('#route-nav a')).toHaveCount(6);
+  await expect(page.locator('#route-nav a')).toHaveCount(5);
   await expect(page.locator('#route-nav [aria-current="page"]')).toHaveAttribute('href', '/about/');
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();
 
   await page.goto('/');
-  for (const name of ['EXPLORE PERSONAL', 'SEE HIM ON FIELD', 'BACK TO TOP']) {
-    const action = page.getByRole('link', { name, exact: true });
-    await expect(action, `${name} action should be present`).toHaveCount(1);
+  const quickLinks = page.getByRole('navigation', { name: 'Recruiting quick links' });
+  for (const [name, href] of [
+    ['View recruiting profile', '/recruiting/'],
+    ['Watch recruiting film', '/recruiting/#film'],
+    ['Recruiting inquiries', '/recruiting/#contact'],
+  ]) {
+    const action = quickLinks.getByRole('link', { name, exact: true });
+    await expect(action).toHaveAttribute('href', href);
     await expectTouchTarget(action, name);
   }
-  const recruiting = page.getByRole('link', { name: 'RECRUITING SNAPSHOT', exact: true });
-  await expect(recruiting, 'recruiting snapshot action should be present').toHaveCount(1);
-  await expectTouchTarget(recruiting, 'RECRUITING SNAPSHOT');
+  await expectTouchTarget(page.getByRole('link', { name: 'BACK TO TOP', exact: true }), 'BACK TO TOP');
+  const footer = page.getByRole('navigation', { name: 'Contact and recruiting' });
+  await expectTouchTarget(footer.getByRole('link', { name: 'RECRUITING PROFILE', exact: true }), 'RECRUITING PROFILE');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -82,10 +87,10 @@ test('editorial targets and active state remain legible in desktop, portrait, an
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/playoffs/');
+    await page.goto('/recruiting/');
     const current = page.locator('.site-header nav [aria-current="page"]');
     if (viewport.width < 900) await page.getByRole('button', { name: 'MENU', exact: true }).click();
-    await expect(current).toHaveAttribute('href', '/playoffs/');
+    await expect(current).toHaveAttribute('href', '/recruiting/');
     const navBox = await current.boundingBox();
     expect(navBox?.height).toBeGreaterThanOrEqual(44);
     expect(navBox?.width).toBeGreaterThanOrEqual(44);

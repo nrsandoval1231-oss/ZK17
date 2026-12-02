@@ -3,10 +3,16 @@ export const seniorSeasonLink = {
   label: 'The High School Senior Season',
 } as const;
 
+export const recruitingLinks = {
+  profile: '/recruiting/',
+  film: '/recruiting/#film',
+  contact: '/recruiting/#contact',
+} as const;
+
 export const navigationDestinations = [
   ['/', 'HOME'],
-  ['/highlights/', 'HIGHLIGHTS'],
-  ['/playoffs/', 'PLAYOFFS'],
+  [recruitingLinks.profile, 'RECRUITING'],
+  [seniorSeasonLink.href, 'SENIOR SEASON FILM'],
   ['/about/', 'ABOUT'],
-  ['/nil-recruiting/', 'NIL / RECRUITING'],
+  ['/nil-recruiting/', 'INQUIRIES'],
 ] as const;

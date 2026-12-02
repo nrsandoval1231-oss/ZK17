@@ -13,7 +13,7 @@ const videoPages = [
     route: '/highlights/',
     src: '/media/zephyr-qb-recruiting-reel.mp4',
     title: 'Zephyr Kreye — 2026 QB Recruiting Reel',
-    tab: 'HIGHLIGHTS',
+    tab: 'SITE-HOSTED REEL',
   },
 ] as const;
 
@@ -105,7 +105,7 @@ test('rotating a touch phone keeps Football 1 on the vertical source', async ({ 
   await context.close();
 });
 
-test('the old Film route is gone and the video links lead to the two correct tabs', async ({ page }) => {
+test('the old Film route is gone and the documentary links to the embedded recruiting film', async ({ page }) => {
   expect((await page.goto('/film/'))?.status()).toBe(404);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -114,13 +114,12 @@ test('the old Film route is gone and the video links lead to the two correct tab
   await links.getByRole('link', { name: /The High School Senior Season/ }).click();
   await expect(page).toHaveURL(/\/football-1\/$/);
   const tabs = page.getByRole('navigation', { name: 'Senior season videos' });
-  await tabs.getByRole('link', { name: 'HIGHLIGHTS' }).click();
-  await expect(page).toHaveURL(/\/highlights\/$/);
-  await tabs.getByRole('link', { name: 'The High School Senior Season' }).click();
-  await expect(page).toHaveURL(/\/football-1\/$/);
+  await tabs.getByRole('link', { name: 'RECRUITING FILM' }).click();
+  await expect(page).toHaveURL(/\/recruiting\/#film$/);
+  await expect(page.locator('#film video')).toBeVisible();
 });
 
-test('Highlights is reachable from desktop and mobile navigation', async ({ page }) => {
+test('desktop and mobile navigation group highlights under Recruiting and omit Playoffs', async ({ page }) => {
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -128,10 +127,18 @@ test('Highlights is reachable from desktop and mobile navigation', async ({ page
     await page.locator('#film-room').scrollIntoViewIfNeeded();
     const nav = page.locator('#site-nav');
     if (width < 900) await page.getByRole('button', { name: 'MENU', exact: true }).click();
-    const highlights = nav.getByRole('link', { name: /HIGHLIGHTS/ });
-    await expect(highlights).toHaveAttribute('href', '/highlights/');
-    await highlights.click();
-    await expect(page).toHaveURL(/\/highlights\/$/);
-    await expect(page.locator('#route-nav [aria-current="page"]')).toHaveAttribute('href', '/highlights/');
+    await expect(nav.locator('a[href="/highlights/"], a[href="/playoffs/"]')).toHaveCount(0);
+    const film = nav.getByRole('link', { name: 'SENIOR SEASON FILM', exact: true });
+    await expect(film).toHaveAttribute('href', '/football-1/');
+    await film.click();
+    await expect(page).toHaveURL(/\/football-1\/$/);
+    await expect(page.locator('#route-nav [aria-current="page"]')).toHaveAttribute('href', '/football-1/');
+    await page.goto('/');
+    await page.locator('#film-room').scrollIntoViewIfNeeded();
+    if (width < 900) await page.getByRole('button', { name: 'MENU', exact: true }).click();
+    await nav.getByRole('link', { name: 'RECRUITING', exact: true }).click();
+    await expect(page).toHaveURL(/\/recruiting\/$/);
+    await expect(page.locator('#route-nav [aria-current="page"]')).toHaveAttribute('href', '/recruiting/');
+    await expect(page.locator('#film video')).toHaveCount(1);
   }
 });

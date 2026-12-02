@@ -1,7 +1,7 @@
-import { publicStats, type StatLine } from './site';
+import { publicStats, seniorSeason, type StatLine } from './site';
 
 /** One complete season, never a mixture of career, partial-game or playoff totals. */
-export const homepageStatsSeason = 2026;
+export const homepageStatsSeason = seniorSeason.year;
 export type HomepageMetric = { label: string; value: number | null; note: string; sources: string[] };
 export function homepageStatistics(records: StatLine[]): HomepageMetric[] {
  const rows = publicStats(records, homepageStatsSeason).filter(row => row.scope === 'season-total' && row.value >= 0);
