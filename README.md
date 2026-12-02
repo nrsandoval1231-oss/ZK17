@@ -29,7 +29,7 @@ npm run e2e
 
 ## Content and evidence
 
-Edit `content/site.ts`. Keep content records typed. An item is publicly eligible only when verified, published, and accompanied by a source and source date. Media additionally requires approved rights and an actual local source. Highlights also require a published media asset. Stats require a positive season and game count. Social destinations must use HTTPS. Scholarship offers are attributed historical reports. The current commitment field stays unset until the owner confirms it. Commitment reveal is disabled by default; its announcement file stays null until a publicly approved announcement is supplied. Never add private commitment information to public source.
+Edit `content/site.ts`. Keep content records typed. An item is publicly eligible only when verified, published, and accompanied by a source and source date. Media additionally requires approved rights and an actual local source. Highlights also require a published media asset. Stats require a positive season and game count. Social destinations must use HTTPS. The current commitment field stays unset until the owner confirms it. Commitment reveal is disabled by default; its announcement file stays null until a publicly approved announcement is supplied. Never add private commitment information to public source.
 
 The `previewPhotos` model holds responsive crops. Review mode labels pending media. The production export checks the owner approval manifest and verifies the source and output hashes of distributed derivatives. Use `PUBLIC_RELEASE=true PREVIEW_MEDIA_MODE=false` for a release build. The audit preserves the approved production crops and rejects missing, changed or unapproved derivatives.
 

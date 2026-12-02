@@ -5,7 +5,7 @@ import SnapshotShare from '@/components/snapshot-share';
 import { inquiryPageRecord, nilContactRecord, publicNilContact, recruitingInquiryHref } from '@/content/contact';
 import { seniorSeasonLink } from '@/content/navigation';
 import {
-  athleteHonors, athleteSources, earnedMedia, media, profile, publicMedia, publicOffers, offers, recruitingFilm,
+  athleteHonors, athleteSources, earnedMedia, media, profile, publicMedia, recruitingFilm,
   recruitingProfiles, recruitingRating, recruitingStatusReport, seniorSeason, seniorSeasonTotals,
 } from '@/content/site';
 import styles from './recruiting.module.css';
@@ -20,7 +20,6 @@ export default function RecruitingPage() {
   const video = publicMedia(media).find(asset => asset.id === recruitingFilm.assetId);
   const contact = publicNilContact(nilContactRecord);
   const inquiryPage = publicNilContact(inquiryPageRecord);
-  const historicalOffers = publicOffers(offers);
   const { passing, rushing, team } = seniorSeason;
   const metrics = [
     ['Passing yards', format(passing.yards)],
@@ -108,11 +107,6 @@ export default function RecruitingPage() {
             {inquiryPage && <p><a className="text-action" href={inquiryPage.href}>TEAM SPORTS AGENCY CONTACT PAGE</a></p>}
             <p><Link prefetch={false} href="/nil-recruiting/" className="text-action">NIL, BUSINESS AND MEDIA INQUIRIES</Link></p>
           </div>
-        </section>
-
-        <section className={styles.section} aria-labelledby="offers">
-          <div><h2 id="offers">Scholarship offers</h2><p>Historical offers. Contact for current recruiting opportunities.</p></div>
-          <ul className={styles.editorialList}>{historicalOffers.map(offer => <li key={offer.id}><a href={offer.source ?? undefined}>{offer.school}</a></li>)}</ul>
         </section>
 
         <section className={styles.section} aria-labelledby="background">

@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { previewPhotos, profile, publicCommitmentReveal, publicHighlights, publicMedia, publicOffers, publicPartnerships, publicScenePhotos, publicSocials, publicStats, type CommitmentAnnouncement } from '../content/site';
+import { previewPhotos, profile, publicCommitmentReveal, publicHighlights, publicMedia, publicPartnerships, publicScenePhotos, publicSocials, publicStats, type CommitmentAnnouncement } from '../content/site';
 import { resolveScenePhoto } from '../content/scene-photo-selection';
 import { renderToStaticMarkup } from 'react-dom/server';
 import NextChapter from '../components/next-chapter';
@@ -27,9 +27,8 @@ describe('public content eligibility', () => {
     ];
     assert.deepEqual(publicStats(rows).map((x) => x.id), ['valid']);
   });
-  it('holds unconfirmed commitment and rejects ineligible offers, partners and socials', () => {
+  it('holds unconfirmed commitment and rejects ineligible partners and socials', () => {
     assert.equal(profile.commitment, null);
-    assert.deepEqual(publicOffers([]), []);
     assert.deepEqual(publicPartnerships([]), []);
     assert.deepEqual(publicSocials([]), []);
     assert.deepEqual(publicSocials([{ ...proof, id: 'unsafe', label: 'Social', url: 'javascript:alert(1)' }]), []);

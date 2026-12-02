@@ -6,7 +6,7 @@ The site uses the existing Next.js static export and Cloudflare Pages hosting. T
 
 ## Owner review
 
-- Confirm the current recruiting or commitment status and any active opportunities. The résumé describes documented historical offers and routes current-status questions to the approved inquiry mailbox.
+- Confirm the current recruiting or commitment status and any active opportunities. The résumé routes current-status questions to the approved inquiry mailbox.
 - Supply dated current height and weight, plus GPA with the grading scale and permission to publish it. Share academic details with coaches through the inquiry path while public fields await confirmation.
 - Supply the exact official All-District award notice and wording before publishing the award or its graphic.
 - Confirm Team Sports Agency’s current representation scope and the destination for media requests. The site uses the previously approved general mailbox and agency contact page, with distinct email subjects. Direct contact information and representation claims require owner approval.

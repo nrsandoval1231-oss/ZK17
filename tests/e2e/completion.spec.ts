@@ -13,6 +13,9 @@ test('snapshot is reachable from recruiting navigation and shares the current ro
  await expect(page.getByRole('status')).toContainText('Link copied');
  expect(await page.evaluate(()=>navigator.clipboard.readText())).toMatch(/\/recruiting\/$/);
  await expect(page.getByRole('link',{name:'RECRUITING CONTACT',exact:true})).toHaveAttribute('href','#contact');
+ await expect(page.getByRole('heading',{name:'Scholarship offers',exact:true})).toHaveCount(0);
+ await expect(page.getByRole('link',{name:'EMAIL A RECRUITING INQUIRY',exact:true})).toHaveAttribute('href','mailto:info@teamsportsagency.com?subject=Recruiting%20inquiry%20for%20Zephyr%20Kreye');
+ await expect(page.getByRole('link',{name:'TEAM SPORTS AGENCY CONTACT PAGE',exact:true})).toHaveAttribute('href','https://www.teamsportsagency.com/contact-us');
  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
  await expect(page.getByRole('link',{name:'WATCH RECRUITING FILM',exact:true})).toHaveAttribute('href','#film');
  await expect(page.locator('#film video[controls][playsinline] source').first()).toHaveAttribute('src', /^https:\/\/vc\.hudl\.com\/.*6b0cb5c5a34d5238ebd1fb9d.*\.mp4/);

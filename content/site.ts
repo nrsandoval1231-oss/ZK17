@@ -8,7 +8,6 @@ export type MediaAsset = Verification & { id: string; kind: 'photo' | 'video'; t
 export type Highlight = Verification & { id: string; title: string; season: number; assetId: string; description?: string };
 export type StatLine = Verification & { id: string; label: string; value: number; season: number; gameCount: number; metric?: 'passing-yards' | 'rushing-yards' | 'passing-td' | 'rushing-td' | 'qb-rating' | 'completion-percent'; scope?: 'season-total'; ratingMethod?: string };
 export type Milestone = Verification & { id: string; date: string; title: string; detail?: string };
-export type Offer = Verification & { id: string; school: string; date?: string; evidence?: string[] };
 export type SocialLink = Verification & { id: string; label: string; url: string };
 export type Partnership = Verification & { id: string; name: string; url?: string };
 export type OffFieldFeature = { label: 'Games' | 'Movies' | 'TV Shows' | 'Anime'; verifiedDetails: string[] };
@@ -19,8 +18,6 @@ export const athleteSources = {
  rivals: 'https://www.on3.com/rivals/zephyr-kreye-242403/',
  rallyPreps: 'https://www.rallypreps.com/athletes/zephyr-kreye-2027-guyer',
  prepRedzone: 'https://prepredzone.com/player/zephyr-kreye/',
- prepRedzoneEvaluation: 'https://prepredzone.com/2026/07/eyes-on-the-pocket-ranked-2027-qbs-elevating-their-games-in-2026/',
- sportsIllustrated: 'https://www.si.com/high-school/texas/vote-which-of-these-25-texas-junior-quarterbacks-will-be-the-best-in-2025-01k0a9hzm3pw',
  recruitingStatus: 'https://sports.yahoo.com/high-school-sports/articles/5-top-performing-dallas-area-160000434.html',
  on3Rating: 'https://www.on3.com/high-school/news/texas-high-school-football-games-of-the-week-aug-28-30/',
  maxPrepsProfile: 'https://www.maxpreps.com/tx/anna/anna-coyotes/athletes/zephyr-kreye/?careerid=ns0up151d9jp9',
@@ -102,17 +99,6 @@ export const stats: StatLine[] = [
  { ...anna2026MaxPreps, id: 'anna-2026-completion', metric: 'completion-percent', label: 'Completion percentage', value: seniorSeason.passing.completionPercent },
 ];
 export const milestones: Milestone[] = [{ id: 'anna-hs', date: 'CLASS OF 2027', title: profile.school, verified: true, published: true, source: athleteSources.roster, sourceDate: athleteVerificationDate }];
-// Both the cited report and RallyPreps list each offer. Source dates here record
-// the evidence review, not the offer announcement date.
-const historicalOfferGroups = [
- { source: athleteSources.rivals, schools: ['TCU', 'Oklahoma State', 'Texas Tech', 'Houston', 'North Texas', 'Texas State', 'Colorado State'] },
- { source: athleteSources.sportsIllustrated, schools: ['UTSA', 'UTEP', 'Sacramento State'] },
- { source: athleteSources.prepRedzoneEvaluation, schools: ['Lamar', 'Nicholls'] },
-];
-export const offers: Offer[] = historicalOfferGroups.flatMap(({ source, schools }) => schools.map(school => ({
- id: school.toLowerCase().replaceAll(' ', '-'),
- school, source, sourceDate: athleteVerificationDate, evidence: [source, athleteSources.rallyPreps], verified: true, published: true,
-})));
 const ownerSocialProfile = { verified: true, published: true, source: 'Owner-supplied profile link', sourceDate: '2026-11-03' };
 export const socials: SocialLink[] = [
  { ...ownerSocialProfile, id: 'x', label: 'X', url: 'https://x.com/ZephyrKreye' },
@@ -141,7 +127,6 @@ export function publicHighlights(items: Highlight[], assets: MediaAsset[], seaso
 }
 export function publicStats(items: StatLine[], season?: number): StatLine[] { return items.filter((item) => eligible(item) && Number.isFinite(item.value) && Number.isInteger(item.season) && item.season > 0 && Number.isInteger(item.gameCount) && item.gameCount > 0 && (season === undefined || item.season === season)); }
 export function publicMilestones(items: Milestone[]): Milestone[] { return items.filter(eligible); }
-export function publicOffers(items: Offer[]): Offer[] { return items.filter(eligible); }
 export function publicSocials(items: SocialLink[]): SocialLink[] { return items.filter((item) => eligible(item) && /^https:\/\//i.test(item.url)); }
 export function publicPartnerships(items: Partnership[]): Partnership[] { return items.filter(eligible); }
 export type PhotoScene = 'arrival' | 'on-field' | 'off-field' | 'closing';
