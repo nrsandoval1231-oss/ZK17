@@ -1,3 +1,9 @@
+@font-face {
+  font-family: 'Recruiting display fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 69%;
+}
+
 .page {
   --line: rgba(235, 230, 246, .24);
   --accent: #d4c1f5;
@@ -7,7 +13,7 @@
   color: #f2eff5;
 }
 .page h1, .page h2, .page h3, .position, .primary, .secondary, .totals dd, .metrics dd {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Recruiting display fallback', sans-serif;
 }
 .page h1, .page h2, .page h3 { margin: 0; font-weight: 600; line-height: .98; }
 .page h1 { font-size: clamp(3.45rem, 9vw, 8rem); text-transform: uppercase; }
@@ -22,6 +28,8 @@
 .portrait { display: block; overflow: hidden; background: #151219; }
 .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 51% 36%; filter: grayscale(100%); }
 .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.4rem; }
+.actions .primary { min-inline-size: 11.5rem; }
+.actions .secondary { min-inline-size: 10.55rem; }
 .primary, .secondary {
   display: inline-flex;
   align-items: center;
