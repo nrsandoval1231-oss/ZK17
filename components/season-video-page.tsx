@@ -9,7 +9,7 @@ type Tab = 'football-1' | 'highlights';
 
 const tabs = [
   { id: 'football-1', ...seniorSeasonLink },
-  { id: 'highlights', href: recruitingFilm.href, label: 'HIGHLIGHTS' },
+  { id: 'highlights', href: recruitingFilm.fallbackHref, label: 'HIGHLIGHTS' },
 ] as const;
 
 export default function SeasonVideoPage({ tab }: { tab: Tab }) {
@@ -66,6 +66,7 @@ export default function SeasonVideoPage({ tab }: { tab: Tab }) {
             </div>
             {!isFootball && (
               <div>
+                <p><a className="text-action" href={recruitingFilm.hudlUrl}>WATCH THE SENIOR-SEASON REEL ON HUDL</a></p>
                 <p><a className="text-action" href={video.src}>OPEN DIRECT VIDEO</a></p>
                 <p><a className="text-action" href={athleteSources.hudl}>ANNA HIGH SCHOOL HUDL PROFILE</a></p>
               </div>

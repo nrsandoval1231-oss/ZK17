@@ -10,7 +10,7 @@ The site uses the existing Next.js static export and Cloudflare Pages hosting. T
 - Supply dated current height and weight, plus GPA with the grading scale and permission to publish it. Share academic details with coaches through the inquiry path while public fields await confirmation.
 - Supply the exact official All-District award notice and wording before publishing the award or its graphic.
 - Confirm Team Sports Agency’s current representation scope and the destination for media requests. The site uses the previously approved general mailbox and agency contact page, with distinct email subjects. Direct contact information and representation claims require owner approval.
-- Supply the direct public 2026 Anna Hudl highlight video URL when available. The linked Anna Hudl profile is owner-confirmed. Open it on a logged-out phone and confirm it plays the Anna senior reel. The approved website reel and direct MP4 provide public evaluation access.
+- On a logged-out phone, check the owner-confirmed [Anna senior-season Hudl reel](https://www.hudl.com/video/3/20145851/6b0cb5c5a34d5238ebd1fb9d) and both site-hosted fallbacks.
 - Confirm the owner-approved TikTok handle is still current. Review the recruiting profile correction report before contacting third-party platforms.
 - Review the social graphics on the intended platforms, then update profiles and pin the chosen copy after the site is live.
 

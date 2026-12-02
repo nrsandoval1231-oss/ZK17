@@ -5,7 +5,6 @@ export const seniorSeasonLink = {
 
 export const recruitingLinks = {
   profile: '/recruiting/',
-  film: '/recruiting/#film',
   contact: '/recruiting/#contact',
 } as const;
 

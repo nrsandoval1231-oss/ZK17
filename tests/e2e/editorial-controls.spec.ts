@@ -70,7 +70,7 @@ test('menu and section actions expose text labels and touch targets', async ({ p
   const quickLinks = page.getByRole('navigation', { name: 'Recruiting quick links' });
   for (const [name, href] of [
     ['View recruiting profile', '/recruiting/'],
-    ['Watch recruiting film', '/recruiting/#film'],
+    ['Watch recruiting film', 'https://www.hudl.com/video/3/20145851/6b0cb5c5a34d5238ebd1fb9d'],
     ['Recruiting inquiries', '/recruiting/#contact'],
   ]) {
     const action = quickLinks.getByRole('link', { name, exact: true });

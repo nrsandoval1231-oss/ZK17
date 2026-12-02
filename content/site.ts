@@ -54,7 +54,6 @@ export const pendingAthleteFacts = {
  recruitingStatus: 'Confirm current commitment and availability with the owner.',
  representation: 'Confirm current agency agreement and approved scope.',
  allDistrict: 'Obtain the school or district’s official award announcement.',
- seniorHudl: 'Await the direct public 2026 Anna Hudl reel URL from the owner.',
 } as const;
 export const seniorSeason = {
  year: 2026,
@@ -71,7 +70,11 @@ export const seniorSeasonTotals = {
  touchdowns: seniorSeason.passing.touchdowns + seniorSeason.rushing.touchdowns,
  passingTdToInt: (seniorSeason.passing.touchdowns / seniorSeason.passing.interceptions).toFixed(2),
 };
-export const recruitingFilm = { href: '/highlights/', assetId: 'zephyr-qb-recruiting-reel' } as const;
+export const recruitingFilm = {
+ hudlUrl: 'https://www.hudl.com/video/3/20145851/6b0cb5c5a34d5238ebd1fb9d',
+ fallbackHref: '/highlights/',
+ assetId: 'zephyr-qb-recruiting-reel',
+} as const;
 export const earnedMedia = [
  { publication: 'The Dallas Morning News', headline: '5 top performing Dallas-area quarterbacks in area round of high school football playoffs', date: '2026-11-25', displayDate: 'Nov 25, 2026', href: 'https://www.dallasnews.com/high-school-sports/football/article/dallas-area-quarterbacks-high-school-playoffs-22548363.php', alternate: athleteSources.recruitingStatus },
  { publication: 'The Anna Progress', headline: 'Anna Coyotes complete perfect regular season, claiming district championship with 56-31 victory over Richland', date: '2026-11-06', displayDate: 'Nov 6, 2026', href: athleteSources.district },

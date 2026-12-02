@@ -45,7 +45,7 @@ export default function RecruitingPage() {
             <p className={styles.position}>{profile.position} · #{profile.number} · Class of {profile.classYear}</p>
             <p>{profile.school} · {profile.location}</p>
             <div className={styles.actions}>
-              {video?.src && <Link prefetch={false} className={styles.primary} href={recruitingFilm.href}>WATCH RECRUITING FILM</Link>}
+              <a className={styles.primary} href={recruitingFilm.hudlUrl}>WATCH RECRUITING FILM</a>
               <a className={styles.secondary} href="#contact">RECRUITING CONTACT</a>
             </div>
             <p className={styles.status}>{profile.commitment ?? <a href={recruitingStatusReport.source}>Reported {recruitingStatusReport.status.toLowerCase()} · <time dateTime={recruitingStatusReport.date}>{recruitingStatusReport.displayDate}</time></a>}</p>
@@ -59,16 +59,17 @@ export default function RecruitingPage() {
 
         <section id="film" className={styles.section} aria-labelledby="recruiting-film">
           <div><p className="eyebrow">{seniorSeason.year} · {profile.school.toUpperCase()}</p><h2 id="recruiting-film">Recruiting film</h2>
-            <p>Senior-season quarterback evaluation reel.</p>
-            {video?.src && <p><a className="text-action" href={video.src}>OPEN DIRECT VIDEO</a></p>}
+            <p>Watch the 2026 Anna senior-season reel on Hudl.</p>
+            <p><Link prefetch={false} className="text-action" href={recruitingFilm.fallbackHref}>WATCH THE SITE-HOSTED RECRUITING REEL</Link></p>
+            {video?.src && <p><a className="text-action" href={video.src}>OPEN FALLBACK MP4</a></p>}
             <p><Link prefetch={false} className="text-action" href={seniorSeasonLink.href}>WATCH THE SENIOR-SEASON DOCUMENTARY</Link></p>
           </div>
           {video?.src && (
-            <Link prefetch={false} href={recruitingFilm.href} className={styles.filmCard}>
+            <a href={recruitingFilm.hudlUrl} className={styles.filmCard}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={video.poster} width={1280} height={720} loading="lazy" decoding="async" alt="" />
-              <span>PLAY THE {seniorSeason.year} REEL</span>
-            </Link>
+              <span>PLAY THE {seniorSeason.year} REEL ON HUDL</span>
+            </a>
           )}
         </section>
 
