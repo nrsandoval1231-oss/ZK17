@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { siteMetadata } from '@/lib/site-metadata';
 import Link from 'next/link';
 import RouteHeader from '@/components/route-header';
 import SnapshotShare from '@/components/snapshot-share';
@@ -12,14 +12,7 @@ import styles from './recruiting.module.css';
 
 const title = `${profile.name} | Class of ${profile.classYear} QB Recruiting`;
 const description = `${profile.name}, Class of ${profile.classYear} quarterback at ${profile.school} in ${profile.location}. Watch his senior recruiting reel, review season stats and find recruiting contacts.`;
-const sharingImage = { url: '/media/sharing/recruiting-og.jpg', width: 1200, height: 630, alt: `${profile.name} in his Anna uniform on the ZK17 recruiting card` };
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: '/recruiting/' },
-  openGraph: { title, description, url: '/recruiting/', type: 'website', images: [sharingImage] },
-  twitter: { card: 'summary_large_image', title, description, images: [sharingImage] },
-};
+export const metadata = siteMetadata('/recruiting/', title, description, 'recruiting');
 
 const format = (value: number) => value.toLocaleString('en-US');
 

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { siteMetadata } from '@/lib/site-metadata';
 import Link from 'next/link';
 import EditorialPhoto from '@/components/editorial-photo';
 import RecruitingActions from '@/components/recruiting-actions';
@@ -6,11 +6,11 @@ import RouteHeader from '@/components/route-header';
 import { seniorSeasonLink } from '@/content/navigation';
 import { athleteSources, media, offFieldFeatures, previewPhotos, profile, publicScenePhotos, scenePhotoAssignments, seniorSeason, seniorSeasonTotals } from '@/content/site';
 
-export const metadata: Metadata = {
-  title: `About ${profile.name} | ZK17`,
-  description: `Meet ${profile.name}, Class of ${profile.classYear} quarterback from ${profile.school}, and explore his football background and Beyond 17 picks.`,
-  alternates: { canonical: '/about/' },
-};
+export const metadata = siteMetadata(
+  '/about/',
+  `About ${profile.name} | ZK17`,
+  `Meet ${profile.name}, Class of ${profile.classYear} quarterback from ${profile.school}, and explore his football background and Beyond 17 picks.`,
+);
 
 export default function AboutPage() {
   const approved = [...new Map(publicScenePhotos(scenePhotoAssignments, media).map(photo => [photo.id, photo])).values()];

@@ -9,19 +9,16 @@ import '@fontsource/bodoni-moda/latin-500-italic.css';
 import '@fontsource/dm-sans/latin-500.css';
 import '@fontsource/dm-sans/latin-600.css';
 import '@fontsource/press-start-2p/latin-400.css';
+import { siteMetadata } from '@/lib/site-metadata';
 import { athleteSources, profile, publicSocials, socials } from '@/content/site';
 const configuredSiteUrl = process.env.SITE_URL ?? 'https://zephyrkreye.com';
 const publicSiteUrl = (() => { try { const url = new URL(configuredSiteUrl ?? ''); return url.protocol === 'https:' && url.hostname.includes('.') && !/(example|localhost|127\.0\.0\.1)/i.test(url.hostname) ? url.origin : undefined; } catch { return undefined; } })();
 const title = `${profile.name} — Class of ${profile.classYear} Quarterback | ZK17`;
 const description = `${profile.name}, Class of ${profile.classYear} quarterback at ${profile.school} in ${profile.location}. Watch the recruiting reel and explore the official ZK17 site.`;
-const sharingImage = { url: '/media/sharing/homepage-og.jpg', width: 1200, height: 630, alt: `ZK17 featuring ${profile.name} in his Anna uniform` };
 export const metadata: Metadata = {
+ ...siteMetadata('/', title, description),
  metadataBase: publicSiteUrl ? new URL(publicSiteUrl) : undefined,
- alternates: publicSiteUrl ? { canonical: publicSiteUrl } : undefined,
- title, description,
  robots: { index: true, follow: true },
- openGraph: { title, description, url: '/', images: [sharingImage], type: 'website' },
- twitter: { card: 'summary_large_image', title, description, images: [sharingImage], creator: '@ZephyrKreye' },
  icons: { icon: [{ url: '/favicon.png?v=2', type: 'image/png', sizes: '64x64' }], apple: '/apple-touch-icon.png?v=2' },
 };
 // Runs in the head before body paint; a finite guard leaves blocked/failed

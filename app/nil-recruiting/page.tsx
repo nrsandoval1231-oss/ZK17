@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
+import { siteMetadata } from '@/lib/site-metadata';
 import Link from 'next/link';
 import RouteHeader from '@/components/route-header';
 import { nilContactRecord, publicNilContact, inquiryPageRecord, recruitingInquiryHref, mediaInquiryHref } from '@/content/contact';
 import { profile } from '@/content/site';
 
-export const metadata: Metadata = {
-  title: `Recruiting, NIL and Media Inquiries | ${profile.name}`,
-  description: `Public contact routes for college football recruiting, NIL partnerships and media inquiries about ${profile.name}.`,
-  alternates: { canonical: '/nil-recruiting/' },
-};
+export const metadata = siteMetadata(
+  '/nil-recruiting/',
+  `Recruiting, NIL and Media Inquiries | ${profile.name}`,
+  `Public contact routes for college football recruiting, NIL partnerships and media inquiries about ${profile.name}.`,
+);
 
 export default function NilRecruitingPage() {
   const contact = publicNilContact(nilContactRecord);
