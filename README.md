@@ -1,8 +1,8 @@
 # ZK17 — official site
 
-A static, eight-scene editorial site for Zephyr Kreye. It uses owner-supplied profile facts, labeled owner-authorized photo crops for review only, and honest empty states where approved content is unavailable. Unverified statistics, offers, social links, partnership details and personal preferences remain unpublished.
+Zephyr Kreye’s official ZK17 site uses a Next.js static export. The cinematic homepage, senior-season documentary, recruiting reel and recruiting résumé have separate routes.
 
-Review preview: https://review.zk17-review.pages.dev . Final public release awaits originals/rights, approved content and owner approval. See docs/DEPLOYMENT.md and docs/QA_MATRIX.md.
+For the current release candidate, see the [Signing Day release checklist](docs/SIGNING_DAY_RELEASE.md), [athlete verification and correction report](docs/signing-day-verification.md), and [media inventory](docs/SIGNING_DAY_MEDIA.md).
 
 ## Requirements
 
@@ -25,11 +25,11 @@ npm run build
 npm run e2e
 ```
 
-`npm run build` creates the static site in `out/`. The browser suite uses Playwright and requires its Chromium browser (`npx playwright install chromium`). Tailwind CSS 4 is available alongside the authored styles. Hosting headers in `public/_headers` are Cloudflare Pages-compatible and mark the preview noindex. Keep preview indexing disabled. A canonical domain, sitemap, robots allow rule, and final public release require owner approval and the approved public URL. The generated Person JSON-LD and Open Graph art use supplied identity only and do not depict the athlete.
+`npm run build` creates the static site in `out/`. The browser suite uses Playwright and requires its Chromium browser (`npx playwright install chromium`). Tailwind CSS 4 is available alongside the authored styles. Cloudflare Pages alias headers in `public/_headers` send `noindex`. The custom production domain uses canonical URLs, a sitemap, an allow rule in robots.txt, Person structured data and approved-photo Open Graph images.
 
 ## Content and evidence
 
-Edit `content/site.ts`. Keep content records typed. An item is publicly eligible only when verified, published, and accompanied by a source and source date. Media additionally requires approved rights and an actual local source. Highlights also require a published media asset. Stats require a positive season and game count. Social destinations must use HTTPS. Empty collections are deliberate until evidence is approved. The public profile is uncommitted. Commitment reveal is disabled by default; its announcement file stays null until a publicly approved announcement is supplied. Never add private commitment information to public source.
+Edit `content/site.ts`. Keep content records typed. An item is publicly eligible only when verified, published, and accompanied by a source and source date. Media additionally requires approved rights and an actual local source. Highlights also require a published media asset. Stats require a positive season and game count. Social destinations must use HTTPS. Scholarship offers are attributed historical reports. The current commitment field stays unset until the owner confirms it. Commitment reveal is disabled by default; its announcement file stays null until a publicly approved announcement is supplied. Never add private commitment information to public source.
 
 Preview crops are isolated in the `previewPhotos` content model and enabled by `PREVIEW_MEDIA_MODE` (enabled by default for the review build). They are explicitly labeled `PREVIEW CROP · ORIGINAL PENDING` and never pass the rights-approved public media gate. A public build must set `PREVIEW_MEDIA_MODE=false`; the prebuild release check blocks `PUBLIC_RELEASE=true` while preview media is enabled. The postbuild output audit also blocks distribution of preview files even when references are disabled; exclude preview derivatives from public release output.
 
@@ -39,7 +39,7 @@ Fonts are self-hosted via `@fontsource` (Barlow Condensed and DM Sans); their pa
 
 ## Preview
 
-The app intentionally ships `noindex` metadata and `public/robots.txt` disallowing crawl. Do not remove either until an owner-approved production release configures its canonical host, sitemap, and corresponding allow rule. No deployment is performed by this project build.
+The build creates static files locally. Use the [release checklist](docs/SIGNING_DAY_RELEASE.md) and obtain owner approval before publishing them.
 
 ## Road to State
 

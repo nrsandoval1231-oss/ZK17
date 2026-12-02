@@ -67,14 +67,19 @@ test('menu and section actions expose text labels and touch targets', async ({ p
   await expect(menu).toBeFocused();
 
   await page.goto('/');
-  for (const name of ['EXPLORE PERSONAL', 'SEE HIM ON FIELD', 'BACK TO TOP']) {
-    const action = page.getByRole('link', { name, exact: true });
-    await expect(action, `${name} action should be present`).toHaveCount(1);
+  const quickLinks = page.getByRole('navigation', { name: 'Recruiting quick links' });
+  for (const [name, href] of [
+    ['View recruiting profile', '/recruiting/'],
+    ['Watch recruiting film', '/recruiting/#film'],
+    ['Recruiting inquiries', '/recruiting/#contact'],
+  ]) {
+    const action = quickLinks.getByRole('link', { name, exact: true });
+    await expect(action).toHaveAttribute('href', href);
     await expectTouchTarget(action, name);
   }
-  const recruiting = page.getByRole('link', { name: 'RECRUITING SNAPSHOT', exact: true });
-  await expect(recruiting, 'recruiting snapshot action should be present').toHaveCount(1);
-  await expectTouchTarget(recruiting, 'RECRUITING SNAPSHOT');
+  await expectTouchTarget(page.getByRole('link', { name: 'BACK TO TOP', exact: true }), 'BACK TO TOP');
+  const footer = page.getByRole('navigation', { name: 'Contact and recruiting' });
+  await expectTouchTarget(footer.getByRole('link', { name: 'RECRUITING PROFILE', exact: true }), 'RECRUITING PROFILE');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

@@ -28,10 +28,11 @@ test('navigation supports browser back and forward',async({page})=>{
 });
 
 test('NIL separates owner-approved inquiry intents and links to the public contact page',async({page})=>{
- await page.goto('/nil-recruiting/');await expect(page.getByRole('heading',{name:'NIL PARTNERSHIPS'})).toBeVisible();await expect(page.getByRole('heading',{name:'RECRUITING',exact:true})).toBeVisible();
+ await page.goto('/nil-recruiting/');await expect(page.getByRole('heading',{name:'NIL & BUSINESS'})).toBeVisible();await expect(page.getByRole('heading',{name:'RECRUITING',exact:true})).toBeVisible();
  await expect(page.locator('form,input[type="email"]')).toHaveCount(0);
  await expect(page.getByRole('link',{name:'PARTNERSHIP INQUIRY'})).toHaveAttribute('href','mailto:info@teamsportsagency.com?subject=NIL%20inquiry%20for%20Zephyr%20Kreye');
  await expect(page.getByRole('link',{name:/RECRUITING INQUIRY/})).toHaveAttribute('href','mailto:info@teamsportsagency.com?subject=Recruiting%20inquiry%20for%20Zephyr%20Kreye');
+ await expect(page.getByRole('link',{name:'MEDIA INQUIRY',exact:true})).toHaveAttribute('href','mailto:info@teamsportsagency.com?subject=Media%20inquiry%20for%20Zephyr%20Kreye');
  await expect(page.getByRole('link',{name:/CONTACT PAGE/})).toHaveAttribute('href','https://www.teamsportsagency.com/contact-us');
- await expect(page.getByRole('link',{name:'VIEW RECRUITING SNAPSHOT'})).toHaveAttribute('href','/recruiting/');
+ await expect(page.getByRole('link',{name:'VIEW RECRUITING PROFILE'})).toHaveAttribute('href','/recruiting/');
 });

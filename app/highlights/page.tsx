@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { profile, seniorSeason } from '@/content/site';
 import SeasonVideoPage from '@/components/season-video-page';
 
 export const metadata: Metadata = {
-  title: '2026 QB Recruiting Highlights | Zephyr Kreye — ZK17',
+  title: `${seniorSeason.year} QB Recruiting Highlights | ${profile.name} — ZK17`,
+  description: `Watch ${profile.name}’s ${seniorSeason.year} senior-season quarterback recruiting reel at ${profile.school}.`,
   alternates: { canonical: '/highlights/' },
 };
 

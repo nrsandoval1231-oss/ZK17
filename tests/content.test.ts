@@ -27,8 +27,8 @@ describe('public content eligibility', () => {
     ];
     assert.deepEqual(publicStats(rows).map((x) => x.id), ['valid']);
   });
-  it('keeps uncommitted as the only commitment state and holds empty offers/partners/socials', () => {
-    assert.equal(profile.commitment, 'UNCOMMITTED');
+  it('holds unconfirmed commitment and rejects ineligible offers, partners and socials', () => {
+    assert.equal(profile.commitment, null);
     assert.deepEqual(publicOffers([]), []);
     assert.deepEqual(publicPartnerships([]), []);
     assert.deepEqual(publicSocials([]), []);
@@ -55,7 +55,8 @@ describe('public content eligibility', () => {
     assert.deepEqual(disabled, { mode: 'disabled' });
     const disabledMarkup = renderToStaticMarkup(NextChapter({ reveal: disabled, classYear: profile.classYear }));
     assert.match(disabledMarkup, /THE STORY/);
-    assert.match(disabledMarkup, /UNCOMMITTED/);
+    assert.match(disabledMarkup, /CLASS OF 2027/);
+    assert.doesNotMatch(disabledMarkup, /UNCOMMITTED/);
     assert.doesNotMatch(disabledMarkup, /Sample University|approved synthetic announcement/);
     const syntheticApprovedRecord = { ...proof, rights: 'approved' as const, school: 'Sample University', displayCopy: 'A New Chapter Begins.' };
     const enabled = publicCommitmentReveal('enabled', syntheticApprovedRecord);

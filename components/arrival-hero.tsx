@@ -6,6 +6,7 @@ import type { PreviewPhoto, PublicProfile, ScenePhoto } from '@/content/site';
 import { useArrivalHeroMotion } from './use-arrival-hero-motion';
 import styles from './arrival-hero.module.css';
 import { brand } from '@/content/brand';
+import RecruitingActions from './recruiting-actions';
 
 type Photo = PreviewPhoto | ScenePhoto;
 type Props = { profile: PublicProfile; photo?: Photo; photos?: Photo[] };
@@ -62,8 +63,9 @@ export default function ArrivalHero({ profile, photo, photos = [] }: Props) {
     <div className={styles.copy} data-arrival-statement>
       <p data-arrival-detail className={styles.identity}>{profile.name.toUpperCase()} / QB {profile.number}</p>
       <h1 id="hero-title" aria-hidden="true"><span>MAKE THEM</span>{' '}<span>REMEMBER.</span></h1>
-      <p data-arrival-detail className={styles.school}>ANNA COYOTES / {profile.position.toUpperCase()}</p>
+      <p data-arrival-detail className={styles.school}>{profile.school.toUpperCase()} / CLASS OF {profile.classYear}</p>
     </div>
     <p data-arrival-detail className={styles.footer}>PREPARATION | DISCIPLINE | RESULTS</p>
+    <RecruitingActions className={styles.recruiting} />
   </section>;
 }

@@ -1,3 +1,5 @@
+import { profile } from './site';
+
 export type ContactDestination =
   | { kind: 'email'; value: string }
   | { kind: 'url'; value: string };
@@ -26,8 +28,18 @@ export const inquiryPageRecord: NilContactRecord = {
   ...nilContactRecord,
   destination: { kind: 'url', value: 'https://www.teamsportsagency.com/contact-us' },
 };
+function inquiryHref(contact: PublicNilContact, intent: string): string {
+  return contact.kind === 'email'
+    ? `${contact.href.split('?')[0]}?subject=${encodeURIComponent(`${intent} inquiry for ${profile.name}`)}`
+    : contact.href;
+}
+
 export function recruitingInquiryHref(contact: PublicNilContact): string {
-  return contact.kind === 'email' ? `${contact.href.split('?')[0]}?subject=${encodeURIComponent('Recruiting inquiry for Zephyr Kreye')}` : contact.href;
+  return inquiryHref(contact, 'Recruiting');
+}
+
+export function mediaInquiryHref(contact: PublicNilContact): string {
+  return inquiryHref(contact, 'Media');
 }
 
 const hasControlCharacters = /[\u0000-\u001f\u007f]/;
@@ -48,7 +60,7 @@ export function publicNilContact(record: NilContactRecord | null): PublicNilCont
 
   if (record.destination.kind === 'email') {
     if (!emailAddress.test(value)) return null;
-    const subject = encodeURIComponent('NIL inquiry for Zephyr Kreye');
+    const subject = encodeURIComponent(`NIL inquiry for ${profile.name}`);
     return { kind: 'email', href: `mailto:${value}?subject=${subject}` };
   }
 

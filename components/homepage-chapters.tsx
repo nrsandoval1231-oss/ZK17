@@ -5,7 +5,8 @@ import OffFieldArcade from './offfield-arcade';
 import JourneyCarousel from './journey-carousel';
 import EditorialPhoto, { type EditorialPhotoSource } from './editorial-photo';
 import { homepageStatistics, homepageStatsSeason } from '@/content/homepage-stats';
-import { seniorSeasonLink } from '@/content/navigation';
+import { recruitingLinks, seniorSeasonLink } from '@/content/navigation';
+import { recruitingFilm, seniorSeason } from '@/content/site';
 import type { OffFieldFeature, PublicProfile, SocialLink, StatLine } from '@/content/site';
 import type { PublicNilContact } from '@/content/contact';
 import styles from './homepage-chapters.module.css';
@@ -25,6 +26,8 @@ const approvedGamePhotos = [
 type Props = { profile: PublicProfile; fieldPhoto?: EditorialPhotoSource; personalPhoto?: EditorialPhotoSource; footerPhoto?: EditorialPhotoSource; gallery: EditorialPhotoSource[]; stats: StatLine[]; features: OffFieldFeature[]; socials: SocialLink[]; nilContact: PublicNilContact | null };
 export default function HomepageChapters({profile,fieldPhoto,personalPhoto,footerPhoto,gallery,stats,features,socials,nilContact}: Props) {
  const metrics=homepageStatistics(stats);
+ const statsSource = metrics.flatMap(metric => metric.sources).find(source => source.startsWith('https://'));
+ const hasStats = metrics.some(metric => metric.value !== null);
  return <div className={styles.chapters}>
   <section id="on-field" className={styles.field} aria-labelledby="field-title">
    <div className={styles.fieldHero}>
@@ -34,14 +37,14 @@ export default function HomepageChapters({profile,fieldPhoto,personalPhoto,foote
    <div className={styles.stats} aria-label={`${homepageStatsSeason} season statistics`}>
     {metrics.map(metric=><div className={styles.stat} key={metric.label}><strong aria-label={metric.value===null?'Unavailable':undefined}>{metric.value===null?'—':metric.value.toLocaleString('en-US')+(metric.label==='COMP %'?'%':'')}</strong><span>{metric.label}</span><i/><small>{metric.value===null?'NOT YET VERIFIED':metric.note}</small></div>)}
    </div>
-   <p className={styles.statsScope}>{homepageStatsSeason} SEASON <span>·</span> {metrics.every(metric=>metric.value===null)?'VERIFIED SEASON RECORD PENDING':<>FINAL · 13 GAMES · <a href={metrics[0].sources[0]} target="_blank" rel="noopener noreferrer">MAXPREPS <span className="sr-only">(opens in a new tab)</span></a></>}</p>
+   <p className={styles.statsScope}>{homepageStatsSeason} SEASON <span>·</span> {hasStats ? <>FINAL · {seniorSeason.games} GAMES{statsSource && <> · <a href={statsSource} target="_blank" rel="noopener noreferrer">MAXPREPS <span className="sr-only">(opens in a new tab)</span></a></>}</> : 'VERIFIED SEASON RECORD PENDING'}</p>
    <nav className={styles.filmEntries} aria-label="Watch Zephyr in action">
-    <Link href={seniorSeasonLink.href} prefetch={false} className={styles.filmEntry}><span className={styles.playMark} aria-hidden="true">▶</span><span><small>FULL FILM</small><strong>{seniorSeasonLink.label}</strong></span><span className={styles.entryArrow} aria-hidden="true">↗</span></Link>
-    <Link href="/highlights/" prefetch={false} className={styles.filmEntry}><span className={styles.playMark} aria-hidden="true">▶</span><span><small>2026 QB RECRUITING REEL</small><strong>SEE THE HIGHLIGHTS</strong></span><span className={styles.entryArrow} aria-hidden="true">↗</span></Link>
+    <Link href={seniorSeasonLink.href} prefetch={false} className={styles.filmEntry}><small>DOCUMENTARY</small><strong>{seniorSeasonLink.label}</strong></Link>
+    <Link href={recruitingFilm.href} prefetch={false} className={styles.filmEntry}><small>{seniorSeason.year} QB RECRUITING REEL</small><strong>SEE THE HIGHLIGHTS</strong></Link>
    </nav>
    <div className={styles.approvedGallery} role="region" aria-labelledby="approved-gallery-title">
-    <div className={styles.galleryHeading}><p className={styles.index}>GAME DAY <i/></p><h3 id="approved-gallery-title">A SEASON <em>IN FRAMES.</em></h3><p>Nine owner-approved photographs from the Anna story.</p></div>
-    <div className={styles.approvedGrid}>{approvedGamePhotos.map((photo,index)=><figure className={styles.approvedFrame} key={photo.src}><Image src={photo.src} alt={photo.alt} width={1365} height={1820} unoptimized loading={index<3?'eager':'lazy'} /><figcaption>{photo.caption}</figcaption></figure>)}</div>
+    <div className={styles.galleryHeading}><p className={styles.index}>GAME DAY <i/></p><h3 id="approved-gallery-title">A SEASON <em>IN FRAMES.</em></h3></div>
+    <div className={styles.approvedGrid}>{approvedGamePhotos.map(photo=><figure className={styles.approvedFrame} key={photo.src}><Image src={photo.src} alt={photo.alt} width={1365} height={1820} unoptimized loading="lazy" /><figcaption>{photo.caption}</figcaption></figure>)}</div>
    </div>
   </section>
   <section id="off-field" className={styles.beyond} aria-labelledby="off-title">
@@ -61,7 +64,7 @@ export default function HomepageChapters({profile,fieldPhoto,personalPhoto,foote
    </div>
    <div className={styles.footerBottom}>
     <span>© {new Date().getFullYear()} {profile.name.toUpperCase()}</span>
-    <nav className={styles.footerLinks} aria-label="Contact and recruiting"><Link href="/nil-recruiting/">NIL / RECRUITING</Link><Link href="/recruiting/">RECRUITING SNAPSHOT</Link>{nilContact && <a href={nilContact.href}>CONTACT</a>}</nav>
+    <nav className={styles.footerLinks} aria-label="Contact and recruiting"><Link href={recruitingLinks.profile}>RECRUITING PROFILE</Link><Link href={recruitingLinks.contact}>RECRUITING INQUIRIES</Link><Link href="/nil-recruiting/">NIL & MEDIA INQUIRIES</Link>{nilContact && <a href={nilContact.href}>CONTACT</a>}</nav>
    </div>
   </footer>
  </div>;

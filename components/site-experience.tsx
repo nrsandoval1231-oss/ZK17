@@ -44,7 +44,7 @@ export function Header() {
    </Link>
    <nav ref={nav} id="site-nav" className={"site-nav "+(open?"nav-open":"")} aria-label="Main navigation">
     <button className="nav-close" onClick={close}>CLOSE</button>
-    {scenes.map(([id, name], index) => <a key={id} href={id} aria-label={name} aria-current={id === '/' ? 'page' : undefined} onClick={close}><span>0{index + 1}</span>{name}</a>)}
+    {scenes.map(([id, name]) => <a key={id} href={id} aria-current={id === '/' ? 'page' : undefined} onClick={close}>{name}</a>)}
    </nav>
    <button ref={trigger} aria-expanded={open} aria-controls="site-nav" className={"menu-toggle "+(open?"is-open":"")} onClick={() => setOpen(!open)}><span>{open ? "CLOSE" : "MENU"}</span></button>
   </header>
