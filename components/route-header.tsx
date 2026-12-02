@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import BrandLogo from './brand-logo';
 import { navigationDestinations } from '@/content/navigation';
 
@@ -19,7 +19,7 @@ export default function RouteHeader() {
     requestAnimationFrame(() => trigger.current?.focus());
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     const priorOverflow = document.body.style.overflow;
     const content = document.getElementById('main');
@@ -27,7 +27,15 @@ export default function RouteHeader() {
     document.body.style.overflow = 'hidden';
     if (content) content.inert = true;
 
-    const focusFrame = requestAnimationFrame(() => nav.current?.querySelector('button')?.focus());
+    let focusFrame = 0;
+    let focusAttempts = 0;
+    const focusClose = () => {
+      const button = nav.current?.querySelector('button');
+      if (!button) return;
+      if (getComputedStyle(button).visibility === 'visible') button.focus({ preventScroll: true });
+      if (document.activeElement !== button && ++focusAttempts < 10) focusFrame = requestAnimationFrame(focusClose);
+    };
+    focusFrame = requestAnimationFrame(focusClose);
     const media = matchMedia(desktopNav);
     const releaseOnDesktop = () => {
       if (!media.matches) return;

@@ -65,7 +65,7 @@
 
 @media (max-width: 899px) {
   .copy { bottom: max(16%, 102px); }
-  .footer { bottom: 71px; max-width: none; }
+  .footer { bottom: calc(max(3%, env(safe-area-inset-bottom)) + 59px); max-width: none; }
   .recruiting { left: 5%; }
 }
 
