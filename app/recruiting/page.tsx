@@ -45,7 +45,7 @@ export default function RecruitingPage() {
             <p className={styles.position}>{profile.position} · #{profile.number} · Class of {profile.classYear}</p>
             <p>{profile.school} · {profile.location}</p>
             <div className={styles.actions}>
-              {video?.src && <Link className={styles.primary} href={recruitingFilm.href}>WATCH RECRUITING FILM</Link>}
+              {video?.src && <Link prefetch={false} className={styles.primary} href={recruitingFilm.href}>WATCH RECRUITING FILM</Link>}
               <a className={styles.secondary} href="#contact">RECRUITING CONTACT</a>
             </div>
             <p className={styles.status}>{profile.commitment ?? <a href={recruitingStatusReport.source}>Reported {recruitingStatusReport.status.toLowerCase()} · <time dateTime={recruitingStatusReport.date}>{recruitingStatusReport.displayDate}</time></a>}</p>
@@ -61,10 +61,10 @@ export default function RecruitingPage() {
           <div><p className="eyebrow">{seniorSeason.year} · {profile.school.toUpperCase()}</p><h2 id="recruiting-film">Recruiting film</h2>
             <p>Senior-season quarterback evaluation reel.</p>
             {video?.src && <p><a className="text-action" href={video.src}>OPEN DIRECT VIDEO</a></p>}
-            <p><Link className="text-action" href={seniorSeasonLink.href}>WATCH THE SENIOR-SEASON DOCUMENTARY</Link></p>
+            <p><Link prefetch={false} className="text-action" href={seniorSeasonLink.href}>WATCH THE SENIOR-SEASON DOCUMENTARY</Link></p>
           </div>
           {video?.src && (
-            <Link href={recruitingFilm.href} className={styles.filmCard}>
+            <Link prefetch={false} href={recruitingFilm.href} className={styles.filmCard}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={video.poster} width={1280} height={720} loading="lazy" decoding="async" alt="" />
               <span>PLAY THE {seniorSeason.year} REEL</span>
@@ -97,7 +97,7 @@ export default function RecruitingPage() {
           <div>
             {contact && <a className={styles.primary} href={recruitingInquiryHref(contact)}>EMAIL A RECRUITING INQUIRY</a>}
             {inquiryPage && <p><a className="text-action" href={inquiryPage.href}>TEAM SPORTS AGENCY CONTACT PAGE</a></p>}
-            <p><Link href="/nil-recruiting/" className="text-action">NIL, BUSINESS AND MEDIA INQUIRIES</Link></p>
+            <p><Link prefetch={false} href="/nil-recruiting/" className="text-action">NIL, BUSINESS AND MEDIA INQUIRIES</Link></p>
           </div>
         </section>
 
@@ -107,7 +107,7 @@ export default function RecruitingPage() {
         </section>
 
         <section className={styles.section} aria-labelledby="background">
-          <div><h2 id="background">Athlete background</h2><p>{profile.name} played quarterback for {profile.school} as a senior and helped the {profile.teamName} win their district and reach the regional semifinal.</p><Link href="/about/" className="text-action">ABOUT ZEPHYR</Link></div>
+          <div><h2 id="background">Athlete background</h2><p>{profile.name} played quarterback for {profile.school} as a senior and helped the {profile.teamName} win their district and reach the regional semifinal.</p><Link prefetch={false} href="/about/" className="text-action">ABOUT ZEPHYR</Link></div>
           <div><h3>Recruiting profiles</h3><p><a className="text-action" href={recruitingRating.source}>{recruitingRating.label} quarterback · {recruitingRating.publisher}</a></p><ul className={styles.editorialList}>{recruitingProfiles.map(item => <li key={item.href}><a href={item.href}>{item.label}</a></li>)}</ul></div>
         </section>
 
