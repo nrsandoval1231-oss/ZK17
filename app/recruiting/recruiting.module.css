@@ -48,9 +48,7 @@
 .secondary:hover { background: #30243e; }
 .section { border-top: 1px solid var(--line); padding: clamp(1.8rem, 5vw, 3.75rem) 0; display: grid; gap: 1.5rem; scroll-margin-top: 6rem; }
 .section > * { min-width: 0; }
-.filmCard { display: block; position: relative; }
-.filmCard img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.filmCard > span { position: absolute; left: .8rem; bottom: .8rem; padding: .65rem .85rem; color: #fff; background: #17111e; font-size: .8rem; font-weight: 600; }
+.filmPlayer { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
 .totals { display: flex; flex-wrap: wrap; gap: 1.8rem; margin: 1rem 0; }
 .totals > div { display: flex; flex-direction: column-reverse; }
 .totals dd { font-size: clamp(3rem, 7vw, 5rem); line-height: .95; color: var(--accent); margin: 0; font-weight: 600; }

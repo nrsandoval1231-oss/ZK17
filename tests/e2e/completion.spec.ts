@@ -14,7 +14,10 @@ test('snapshot is reachable from recruiting navigation and shares the current ro
  expect(await page.evaluate(()=>navigator.clipboard.readText())).toMatch(/\/recruiting\/$/);
  await expect(page.getByRole('link',{name:'RECRUITING CONTACT',exact:true})).toHaveAttribute('href','#contact');
  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
- await expect(page.getByRole('link',{name:'WATCH RECRUITING FILM',exact:true})).toHaveAttribute('href','https://www.hudl.com/video/3/20145851/6b0cb5c5a34d5238ebd1fb9d');
+ await expect(page.getByRole('link',{name:'WATCH RECRUITING FILM',exact:true})).toHaveAttribute('href','#film');
+ await expect(page.locator('#film video[controls][playsinline] source').first()).toHaveAttribute('src', /^https:\/\/vc\.hudl\.com\/.*6b0cb5c5a34d5238ebd1fb9d.*\.mp4/);
+ await expect(page.locator('#film video source').nth(1)).toHaveAttribute('src','/media/zephyr-qb-recruiting-reel.mp4');
+ await expect(page.getByRole('link',{name:'OPEN ON HUDL',exact:true})).toHaveAttribute('href','https://www.hudl.com/video/3/20145851/6b0cb5c5a34d5238ebd1fb9d');
  await expect(page.getByRole('link',{name:'WATCH THE SITE-HOSTED RECRUITING REEL',exact:true})).toHaveAttribute('href','/highlights/');
  await expect(page.getByRole('link',{name:'Hudl · Anna High School',exact:true})).toHaveAttribute('href','https://www.hudl.com/profile/20145851/Zephyr-Kreye');
  await page.goBack();

@@ -6,7 +6,7 @@ import JourneyCarousel from './journey-carousel';
 import EditorialPhoto, { type EditorialPhotoSource } from './editorial-photo';
 import { homepageStatistics, homepageStatsSeason } from '@/content/homepage-stats';
 import { recruitingLinks, seniorSeasonLink } from '@/content/navigation';
-import { recruitingFilm, seniorSeason } from '@/content/site';
+import { seniorSeason } from '@/content/site';
 import type { OffFieldFeature, PublicProfile, SocialLink, StatLine } from '@/content/site';
 import type { PublicNilContact } from '@/content/contact';
 import styles from './homepage-chapters.module.css';
@@ -40,7 +40,7 @@ export default function HomepageChapters({profile,fieldPhoto,personalPhoto,foote
    <p className={styles.statsScope}>{homepageStatsSeason} SEASON <span>·</span> {hasStats ? <>FINAL · {seniorSeason.games} GAMES{statsSource && <> · <a href={statsSource} target="_blank" rel="noopener noreferrer">MAXPREPS <span className="sr-only">(opens in a new tab)</span></a></>}</> : 'VERIFIED SEASON RECORD PENDING'}</p>
    <nav className={styles.filmEntries} aria-label="Watch Zephyr in action">
     <Link href={seniorSeasonLink.href} prefetch={false} className={styles.filmEntry}><small>DOCUMENTARY</small><strong>{seniorSeasonLink.label}</strong></Link>
-    <a href={recruitingFilm.hudlUrl} className={styles.filmEntry}><small>{seniorSeason.year} QB RECRUITING REEL</small><strong>SEE THE HIGHLIGHTS</strong></a>
+    <Link prefetch={false} href={recruitingLinks.film} className={styles.filmEntry}><small>{seniorSeason.year} QB RECRUITING REEL</small><strong>SEE THE HIGHLIGHTS</strong></Link>
    </nav>
    <div className={styles.approvedGallery} role="region" aria-labelledby="approved-gallery-title">
     <div className={styles.galleryHeading}><p className={styles.index}>GAME DAY <i/></p><h3 id="approved-gallery-title">A SEASON <em>IN FRAMES.</em></h3></div>

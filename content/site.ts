@@ -72,6 +72,7 @@ export const seniorSeasonTotals = {
 };
 export const recruitingFilm = {
  hudlUrl: 'https://www.hudl.com/video/3/20145851/6b0cb5c5a34d5238ebd1fb9d',
+ hudlStreamUrl: 'https://vc.hudl.com/p-highlights/User/20145851/6b0cb5c5a34d5238ebd1fb9d/f442993e_720.mp4?v=EBE7041BBC4FDF08',
  fallbackHref: '/highlights/',
  assetId: 'zephyr-qb-recruiting-reel',
 } as const;
