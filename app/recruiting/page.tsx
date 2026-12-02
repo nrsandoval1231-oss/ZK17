@@ -60,8 +60,7 @@ export default function RecruitingPage() {
           <div><p className="eyebrow">{seniorSeason.year} · {profile.school.toUpperCase()}</p><h2 id="recruiting-film">Recruiting film</h2>
             <p>Watch the 2026 Anna senior-season Hudl reel here.</p>
             <p><a className="text-action" href={recruitingFilm.hudlUrl}>OPEN ON HUDL</a></p>
-            <p><Link prefetch={false} className="text-action" href={recruitingFilm.fallbackHref}>WATCH THE SITE-HOSTED RECRUITING REEL</Link></p>
-            {video?.src && <p><a className="text-action" href={video.src}>OPEN FALLBACK MP4</a></p>}
+            {video?.src && <p><a className="text-action" href={video.src}>WATCH THE SITE-HOSTED RECRUITING REEL</a></p>}
             <p><Link prefetch={false} className="text-action" href={seniorSeasonLink.href}>WATCH THE SENIOR-SEASON DOCUMENTARY</Link></p>
           </div>
           <video

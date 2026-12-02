@@ -12,8 +12,6 @@ export const recruitingLinks = {
 export const navigationDestinations = [
   ['/', 'HOME'],
   [recruitingLinks.profile, 'RECRUITING'],
-  ['/highlights/', 'HIGHLIGHTS'],
-  ['/playoffs/', 'PLAYOFFS'],
   ['/about/', 'ABOUT'],
   ['/nil-recruiting/', 'INQUIRIES'],
 ] as const;

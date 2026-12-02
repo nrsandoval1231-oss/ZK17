@@ -1,16 +1,11 @@
 import Link from 'next/link';
 import RouteHeader from '@/components/route-header';
-import { seniorSeasonLink } from '@/content/navigation';
+import { recruitingLinks, seniorSeasonLink } from '@/content/navigation';
 import { athleteSources, media, profile, publicMedia, recruitingFilm } from '@/content/site';
 import ResponsiveSeasonVideo from '@/components/responsive-season-video';
 import styles from './season-video-page.module.css';
 
 type Tab = 'football-1' | 'highlights';
-
-const tabs = [
-  { id: 'football-1', ...seniorSeasonLink },
-  { id: 'highlights', href: recruitingFilm.fallbackHref, label: 'HIGHLIGHTS' },
-] as const;
 
 export default function SeasonVideoPage({ tab }: { tab: Tab }) {
   const isFootball = tab === 'football-1';
@@ -37,15 +32,11 @@ export default function SeasonVideoPage({ tab }: { tab: Tab }) {
             )}
           </div>
           <nav className={styles.switcher} aria-label="Senior season videos">
-            {tabs.map(({ id, href, label }) =>
-              id === tab ? (
-                <span key={id} aria-current="page">{label}</span>
-              ) : (
-                <Link key={id} href={href} prefetch={false}>
-                  {label} <span aria-hidden="true">↗</span>
-                </Link>
-              )
-            )}
+            {isFootball
+              ? <span aria-current="page">{seniorSeasonLink.label}</span>
+              : <Link href={seniorSeasonLink.href} prefetch={false}>{seniorSeasonLink.label}</Link>}
+            {!isFootball && <span aria-current="page">SITE-HOSTED REEL</span>}
+            <Link href={recruitingLinks.film} prefetch={false}>RECRUITING FILM</Link>
           </nav>
         </header>
         {video?.src && (
