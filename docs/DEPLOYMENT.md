@@ -15,4 +15,4 @@ Preview: `npx wrangler pages deploy out --project-name zk17-review --branch revi
 Cloudflare direct upload documentation: https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/
 Static Next.js export documentation: https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/
 Review preview is URL-accessible and noindex, not authenticated. Only approved preview assets and public owner-supplied identity facts may enter it.
-Final release: resolve docs/MEDIA_INVENTORY.md and .agent/FINISH_CONTRACT.md, owner review, set approved SITE_URL and explicit index/release flags as implemented, validate rebuilt candidate, publish only with owner authorization.
+Final release: resolve docs/MEDIA_INVENTORY.md, owner review, set approved SITE_URL and explicit index/release flags as implemented, validate rebuilt candidate, publish only with owner authorization.
