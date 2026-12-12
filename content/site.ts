@@ -44,6 +44,7 @@ export const recruitingProfiles = [
  { label: 'Prep Redzone', href: athleteSources.prepRedzone },
 ];
 export const athleteHonors = [
+ { title: 'First-Team All-District Quarterback', context: '2026 · District 4-5A Division II · Anna High School', source: 'https://www.pigskinprep.com/archive/2026ad/2026alldist5AD24.pdf#page=1', verifiedOn: '2026-12-12', published: true },
  { title: 'Second-team All-District quarterback', context: '2025 · District 5–6A · Denton Guyer', source: 'https://www.texashighschoolfootballhistory.com/archive/2025ad/2025alldist6A5.pdf#page=2', verifiedOn: athleteVerificationDate, published: true },
 ];
 export const pendingAthleteFacts = {
