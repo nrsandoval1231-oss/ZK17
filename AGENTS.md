@@ -1,5 +1,7 @@
 # ZK17 builder guide
 
+When stuck, uncertain, or recovering from context loss, reread the canonical PRD (or the governing mission or specification if no PRD exists), confirm the intended outcome and acceptance criteria, then continue within the approved scope.
+
 ## What this is
 
 Give visitors separate paths to season coverage, recruiting film and a public athlete résumé.
